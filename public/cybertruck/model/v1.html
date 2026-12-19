@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>V1 archive · Starlink Mini · Interactive model · Wayne Wen</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="stylesheet" href="/cybertruck/fonts.css">
+    <link rel="stylesheet" href="viewer.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/cybertruck/v1.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l-7 7 7 7M3 12h18" /></svg>
+        Starlink Mini
+      </a>
+      <a href="/cybertruck/v1.html#files">Project files ↗</a>
+    </header>
+    <main>
+      <h1>Interactive model <span>R06</span></h1>
+      <p class="notice">Bench use only. Keep power off. Do not install in a vehicle.</p>
+      <div id="status" role="status">
+        <noscript>Enable JavaScript and WebGL 2 to explore the model.</noscript>
+        <p id="message">If the model does not load, reload the page.</p>
+        <a href="/cybertruck/v1.html#parts">View part drawings →</a>
+      </div>
+      <div id="viewer" hidden>
+        <div class="modes" role="group" aria-label="Model views">
+          <button data-mode="assembly">Assembly</button>
+          <button data-mode="explode">Exploded</button>
+          <button data-mode="build">Stages</button>
+          <button data-mode="part">Parts</button>
+          <button data-mode="plate">Plates</button>
+        </div>
+        <div class="work">
+          <section id="stage" aria-label="3D model">
+            <div
+              id="orbit"
+              tabindex="0"
+              aria-label="Drag to rotate, use plus or minus to zoom, and press zero to reset"
+            ></div>
+            <svg id="annotation" aria-hidden="true"></svg>
+            <div class="tools">
+              <span id="stamp"></span>
+              <button id="dims" aria-pressed="false">Dimensions</button>
+              <button id="reset" aria-label="Reset view" title="Reset view">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg>
+              </button>
+            </div>
+            <div id="selection" role="status"></div>
+            <div id="cameras" class="switch" role="group" aria-label="Camera">
+              <button data-cam="iso">3D</button>
+              <button data-cam="top">Top</button>
+              <button data-cam="front">Front</button>
+              <button data-cam="side">Side</button>
+              <button data-cam="base">Base</button>
+              <button data-cam="seat">Seat</button>
+            </div>
+          </section>
+          <aside id="properties" aria-label="Model details"></aside>
+        </div>
+        <p class="hint">
+          Drag to rotate. Pinch or scroll to zoom. Right-drag to pan. Select a part to inspect it.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

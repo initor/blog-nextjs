@@ -95,7 +95,12 @@ Posts you want to hide from the blog list but keep accessible via direct URL. Us
 
 ### Standalone portfolio
 
-The Cybertruck portfolio at `/cybertruck` is public by direct URL. Keep it out of navigation, the sitemap and the feed. The static route serves `src/app/cybertruck/portfolio.html` with local assets in `public/cybertruck/`. The standalone documents use the blog avatar and local copies of the blog fonts listed in `public/cybertruck/fonts.css`. Keep the notes and illustrations in English. The single R06 3MF download contains geometry without printer settings or toolpaths.
+The Cybertruck portfolio at `/cybertruck` is public by direct URL. Keep it out of navigation, the sitemap and the feed. The static route serves `src/app/cybertruck/portfolio.html` with local assets in `public/cybertruck/`. The standalone documents use the blog avatar and local copies of the blog fonts listed in `public/cybertruck/fonts.css`. Keep the notes and illustrations in English.
+Folio II uses the illustrations, films and model in `public/cybertruck/folio/`. The opening loop uses four views in `mount.svg` and shows the closed mount when motion is reduced or JavaScript is off. Click the illustration or focus it and press Space to pause or resume. Keep the viewer at `/cybertruck/model/index.html` and the latch study at `/cybertruck/bench.html` in sync with the main page.
+
+The Folio II 3MF opens as a four-plate H2C project in Bambu Studio. It contains 34 custom parts. The seven-piece latch fixture has a separate geometry-only 3MF. Neither file contains toolpaths. Keep the printing hold in place until the slicer errors are resolved.
+
+The unlinked V1 archive starts at `/cybertruck/v1.html`. It keeps its R06 guide, viewer and original 3MF. Run `npm test -- src/app/cybertruck/route.test.ts` to check both versions.
 
 ### Design Pieces (`/design`)
 
