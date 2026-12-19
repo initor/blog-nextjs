@@ -14,6 +14,12 @@ describe('Cybertruck portfolio', () => {
     const response = await GET()
     expect(response.headers.get('content-type')).toContain('text/html')
     const doc = parse(await response.text())
+    expect(Array.from(doc.querySelectorAll('main > section'), (section) => section.id)).toEqual([
+      'cabin',
+      'motion',
+      'parts',
+      'files',
+    ])
     expect(doc.querySelectorAll('a[download]')).toHaveLength(1)
     expect(doc.querySelector('a[download]')?.getAttribute('href')).toMatch(/\.3mf$/)
     expect(doc.querySelectorAll('.plate')).toHaveLength(6)

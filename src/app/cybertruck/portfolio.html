@@ -15,10 +15,8 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/cybertruck/fonts.css">
   <link rel="stylesheet" href="/cybertruck/studio.css">
-  <link rel="stylesheet" href="/cybertruck/archive.css">
   <script src="/cybertruck/drawings.js" defer></script>
   <script src="/cybertruck/film.js" defer></script>
-  <script src="/cybertruck/archive.js" defer></script>
 </head>
 <body>
 <main>
@@ -27,7 +25,6 @@
       <a href="/"><img src="/wawen_logo.png" width="32" height="32" alt="Wayne Wen home"></a>
       <nav aria-label="Project">
         <a href="#parts">Parts</a>
-        <a href="#history">History</a>
         <a href="#files">Files</a>
         <a class="external" href="/cybertruck/model/index.html">3D model</a>
       </nav>
@@ -248,131 +245,9 @@
       <a href="/cybertruck/bench.html#hinge" class="external">Hinge fit</a>
     </div>
   </section>
-  <section class="chapter catalog" id="history">
-    <div><span class="folio">03 / History</span><h2>Five earlier designs</h2>
-      <p>I first planned to remove the whole Mini. By R04, I wanted to take only the battery with me after parking. In R05, the tray doubled as a cover for the empty bay.</p>
-    </div>
-    <div class="revisions">
-  <details id="r05">
-    <summary>
-      <svg viewBox="0 0 56 48" aria-hidden="true">
-        <path d="M3 18 25 5l28 16-22 13zM3 18v4l28 16 22-13v-4M31 34v4"/>
-        <path class="rev-accent" d="m13 24 19 11 11-1-19-11zM13 24v3l19 11 11-1v-3M32 35v3"/>
-        <path d="m13 24 19 11-9 9L4 33zM4 33v2l19 11 9-9v-2M23 44v2"/>
-      </svg>
-      <span>R05</span>A tray that closes flush
-    </summary>
-    <div class="rev-body">
-      <p>The open tray supports the battery. The closed tray covers the empty bay. In the model, a probe 18 mm in diameter fits the finger recess but cannot move 3 mm with the battery. Pause to change hands before you remove the battery.</p>
-      <div class="rev-links"><a href="/cybertruck/bench.html#section">Compare R05 and R06</a></div>
-    </div>
-  </details>
-  <details id="r04">
-    <summary>
-      <svg viewBox="0 0 56 48" aria-hidden="true">
-        <path d="m3 27 19-11 31 18-19 11zM3 27v3l31 17 19-10v-3M34 45v2M10 27l12-7 24 14-12 7z"/>
-        <path d="M10 12 22 5l24 14-12 7zM10 12v8l24 14 12-7v-8M34 26v8"/>
-        <path class="rev-accent" d="m34 26 12-7v8l-12 7z"/>
-        <path d="M49 16V3m-4 4 4-4 4 4"/>
-      </svg>
-      <span>R04</span>Lift or tilt
-    </summary>
-    <div class="rev-body">
-      <p>Both designs keep the original 5 m cable on the mount. In the model, the test block can jam halfway up if it tilts slightly during a straight lift. On the hinged tray, the latch can reset before the tray closes.</p>
-    </div>
-  </details>
-  <details id="r03">
-    <summary>
-      <svg viewBox="0 0 56 48" aria-hidden="true">
-        <path d="m17 11 11-6 25 14-11 6zM17 11v11l25 14 11-6V19M42 25v11"/>
-        <path class="rev-accent" d="m42 25 11-6v11l-11 6z"/>
-        <path d="m45 28 4-2"/>
-        <path d="m3 24 11-6 22 13-11 6zM3 24v7l22 13 11-6v-7M25 37v7"/>
-        <path d="m28 39 4-2"/>
-      </svg>
-      <span>R03</span>Battery life
-    </summary>
-    <div class="rev-body">
-      <p>The battery must last 40 minutes each way. At 40 W average draw and 80% efficiency, the 26K provides about 96 minutes with a 20% reserve. The mount needs room for a battery 38 mm thick.</p>
-    </div>
-  </details>
-  <details id="r02">
-    <summary>
-      <svg viewBox="0 0 56 48" aria-hidden="true">
-        <defs>
-          <g id="rev-cup">
-            <path d="M-9 0a9 5 0 1 0 18 0v-2H-9z"/>
-            <ellipse cx="0" cy="-2" rx="9" ry="5"/>
-            <path d="M-5-3v-3a5 3 0 1 1 10 0v3a5 3 0 1 1-10 0zM-5-6a5 3 0 0 0 10 0"/>
-          </g>
-        </defs>
-        <path stroke-dasharray="2 3" d="m11 25 17-10 17 10-17 10z"/>
-        <use href="#rev-cup" x="28" y="13"/>
-        <use href="#rev-cup" x="11" y="24"/>
-        <use href="#rev-cup" x="45" y="24"/>
-        <use class="rev-accent" href="#rev-cup" x="28" y="36"/>
-      </svg>
-      <span>R02</span>Suction cup spacing
-    </summary>
-    <div class="rev-body">
-      <p>I switched from WPG to CONBOLA suction cups. I used a diameter of 60.96 mm for the layouts with two and four cups. I still need to check the fitting position and clearance for installation and removal on the actual cups.</p>
-      <div class="rev-links"><a href="#hand">Try the hinged gate</a></div>
-    </div>
-  </details>
-  <details id="r01">
-    <summary>
-      <svg viewBox="0 0 56 48" aria-hidden="true">
-        <path d="m3 19 24-14 26 15-24 14zM3 19v4l26 15 24-14v-4M29 34v4M9 19 27 9l20 11-18 10zM12 21l15-8 17 9M27 9v4"/>
-        <path class="rev-accent" d="M3 23 29 38v6L3 29z"/>
-        <path d="m29 44 3-2v-6"/>
-      </svg>
-      <span>R01</span>Mini removal
-    </summary>
-    <div class="rev-body">
-      <p>The single beam needs almost 200 mm of clearance to slide the Mini out. The sling takes up headroom. The hinged gate uses two more suction cups than the beam. After the Mini tilts down, it slides just 12 mm to clear the mount. The drawings use early estimates for WPG cup dimensions, sag and cost.</p>
-    </div>
-    <div id="hand" tabindex="-1">
-      <div>
-        <strong>B · Support the Mini before you open the gate</strong>
-        <p><strong class="warning">Warning</strong> Test only on a bench outside the vehicle with power off. Support the Mini from below. Use a padded catch tray. Never suspend the mount or test it with passengers or while driving.</p>
-        <p>Support the Mini as you release the cable clamp and unplug the cable. The solid bar is the gate. The wider shape is the case. Dashed lines mark the starting position.</p>
-      </div>
-      <svg viewBox="94 -14 111 102" aria-label="Conceptual section through the Mini. The near end faces right, with the glass above. The view omits the far end, pads, cable and hands." role="img">
-        <defs><path id="case" d="M-149.25 18H149.25V26L34 56.5H-34L-149.25 26Z"/></defs>
-        <path d="M92 0H206V-5H92Z" fill="currentColor" opacity=".16"/>
-        <path d="M92 0H206" stroke="currentColor" stroke-width=".45"/>
-        <g font-size="5" fill="currentColor"><text x="95" y="-8">Glass</text><text x="202" y="-8" text-anchor="end">Near end →</text></g>
-        <g fill="none" stroke="currentColor" stroke-width=".45" stroke-dasharray="1.3 1.2"><use href="#case"/><rect x="140.25" y="28.382" width="22" height="10"/></g>
-        <use id="mini" href="#case" stroke="currentColor" fill="var(--line)" stroke-width=".45"/>
-        <g id="door" transform="translate(156.25 20.38178)" stroke="currentColor" fill="var(--signal)" stroke-width=".4">
-          <path d="M-4 0H4V9H-4Z"/><rect x="-16" y="8" width="22" height="10" rx="1.2"/><path d="M-16 8H-7" stroke-width=".9"/>
-        </g>
-        <circle cx="156.25" cy="20.382" r="5" fill="var(--paper)" stroke="currentColor" stroke-width=".5"/>
-        <circle cx="156.25" cy="20.382" r="2.2" fill="currentColor"/>
-        <circle id="clash" cx="156.25" cy="20.382" r="6.3" fill="var(--signal)" opacity="0"/>
-      </svg>
-      <p class="rev-static">Open the gate 85°. Tilt the Mini down 10°. Slide it 12 mm toward you. If you slide it first, the case hits the fixed pivot.</p>
-      <div class="rev-controls" hidden>
-        <div class="rev-stages" role="group" aria-label="Removal sequence">
-          <button type="button" data-t="0">Support</button>
-          <button type="button" data-t="100">Open</button>
-          <button type="button" data-t="200">Tilt</button>
-          <button type="button" data-t="300">Slide</button>
-          <button type="button" data-t="-1">Slide first?</button>
-        </div>
-        <input type="range" min="0" max="300" value="0" aria-label="Open the gate, tilt the Mini and slide it out" id="step">
-        <output id="numbers" for="step" aria-live="off"></output>
-        <p id="explain" aria-live="polite"></p>
-      </div>
-    </div>
-    <p>The 2D model assumes a 10 mm pivot diameter and a 7 mm outward offset. The mount must keep the case from lifting out at the sides without pressing on the antenna face. I have not verified independent fall protection, airbag clearance, RF separation or load capacity.</p>
-  </details>
-</div>
-
-  </section>
   <section class="chapter catalog" id="files">
     <div>
-      <span class="folio">04 / Engineering</span><h2>Bench files</h2>
+      <span class="folio">03 / Engineering</span><h2>Bench files</h2>
       <p>The model includes all 17 parts and two fit samples. It uses the original 6.50 mm hinge bore. I reduced the bore to 6.30 mm for the white PLA trial.</p>
       <p><strong class="warning">Bench use only</strong> I have not tested the load capacity. Never suspend the mount, install it in a vehicle or apply power. Use a light, empty test block and a dummy plug. Support the parts from below over a padded catch tray.</p>
     </div>

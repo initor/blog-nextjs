@@ -34,7 +34,7 @@ button {
   border: 0;
   padding: 0;
 }
-:is(a, button, summary):focus-visible,
+:is(a, button):focus-visible,
 input:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 4px;
@@ -438,9 +438,6 @@ h1 {
   header {
     grid-area: 1/1;
     height: 68px;
-  }
-  nav a[href="#history"] {
-    display: none;
   }
   .heading {
     grid-area: 2/1;
