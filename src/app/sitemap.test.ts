@@ -27,6 +27,11 @@ describe('sitemap', () => {
     expect(urls).not.toContain('https://waynewen.com/design');
   });
 
+  it('omits the unlisted Cybertruck portfolio', async () => {
+    const urls = (await sitemap()).map((entry) => new URL(entry.url).pathname);
+    expect(urls.some((path) => path.startsWith('/cybertruck'))).toBe(false);
+  });
+
   it('dates each piece page by its note', async () => {
     const entry = (await sitemap()).find((e) => e.url === 'https://waynewen.com/design/rolling-update');
     expect(entry?.lastModified).toEqual(new Date('2026-10-05'));

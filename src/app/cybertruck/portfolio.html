@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Wayne Wen designed this Starlink Mini mount for the Cybertruck. The 5 m cable stays on the mount when you remove the battery.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.waynewen.com/cybertruck">
+  <meta property="og:title" content="Starlink Mini roof mount · Wayne Wen">
+  <meta property="og:description" content="A bench prototype for the Cybertruck. See how the tray opens and the battery comes out.">
+  <meta property="og:image" content="https://www.waynewen.com/cybertruck/cabin.jpg">
+  <title>Starlink Mini roof mount · Wayne Wen</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/cybertruck/fonts.css">
+  <link rel="stylesheet" href="/cybertruck/studio.css">
+  <script src="/cybertruck/drawings.js" defer></script>
+  <script src="/cybertruck/film.js" defer></script>
+</head>
+<body>
+<main>
+  <div id="top" class="hero film">
+    <header>
+      <a href="/"><img src="/wawen_logo.png" width="32" height="32" alt="Wayne Wen home"></a>
+      <nav aria-label="Project">
+        <a href="#parts">Parts</a>
+        <a href="#files">Files</a>
+        <a class="external" href="/cybertruck/model/index.html">3D model</a>
+      </nav>
+    </header>
+    <div class="heading">
+      <h1>Starlink Mini</h1>
+      <p class="vehicle">Roof mount for the Cybertruck</p>
+    </div>
+    <figure class="show">
+      <div class="stage">
+        <div class="frames" style="aspect-ratio:660/648"><img src="/cybertruck/layers.svg#all" style="height:4100%;top:0" width="660" height="26568" draggable="false" fetchpriority="high"
+          alt="The mount comes together. The plug slides back. The tray opens and the battery slides out. The rails and suction cups show proposed positions on an illustrated display base."></div>
+      </div>
+      <figcaption>I wanted to leave the 5 m cable in place<br>and take only the battery.</figcaption>
+    </figure>
+    <div class="prototype"><span class="dot"></span><span class="mono">R06</span> Bench prototype<span class="status">No vehicle tests</span></div>
+    <div class="instrument" aria-hidden="true">
+      <span class="scale-mark"></span>
+      <span class="phase">Exploded view</span>
+      <span class="reading">17 parts</span>
+    </div>
+    <div class="speed" hidden>
+      <div class="dial" title="Drag or use the arrow keys. Set the dial to 0× to pause.">
+        <input id="rate" type="range" min="0" max="2" step="0.1" value="1.5" aria-label="Assembly loop speed" aria-describedby="rate-help">
+        <svg viewBox="-42 -42 84 84" aria-hidden="true"></svg>
+        <span class="cap" aria-hidden="true"></span>
+      </div>
+      <span class="sr-only" id="rate-help">Drag the dial or use the arrow keys. Set the speed to zero to stop the loop.</span>
+      <div class="readout">
+        <label for="rate">Loop speed</label>
+        <span class="value" aria-hidden="true">1.5×</span>
+      </div>
+    </div>
+    <a class="down" href="#cabin">Cabin view <svg viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a>
+  </div>
+  <section class="chapter" id="cabin">
+    <div class="heading-row">
+      <div>
+        <span class="folio">00 / Cabin view · 14 s</span>
+        <h2>From the rear seat</h2>
+      </div>
+      <p id="cabin-description">In this model, four suction cups touch the glass roof. The battery tray faces down.</p>
+    </div>
+    <figure class="walkthrough">
+      <video muted loop playsinline controls preload="metadata" poster="/cybertruck/cabin.jpg" src="/cybertruck/cabin.mp4"
+        aria-label="The left rear door of the Cybertruck opens. The view moves inside, then up to the Starlink Mini mount." aria-describedby="cabin-description"></video>
+      <div class="transport" role="group" aria-label="Cabin view" hidden>
+        <button class="toggle" aria-label="Play the cabin view" aria-pressed="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path class="play" d="M5 2L18 10 5 18Z"/>
+            <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/>
+          </svg>
+        </button>
+        <button class="replay" aria-label="Replay from the start" title="Replay from the start">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3 8a7.2 7.2 0 1 1 .1 5"/></svg>
+        </button>
+        <div class="scale">
+          <input type="range" min="0" max="100" value="0" aria-label="Cabin view position">
+        </div>
+        <div class="views">
+          <button data-view="door" data-position="32">Open door</button>
+          <button data-view="seat" data-position="68">Rear seat</button>
+          <button data-view="roof" data-position="88">Roof mount</button>
+        </div>
+      </div>
+      <figcaption class="caption">
+        <span>Placement concept · No vehicle tests</span>
+        <a class="external" href="/cybertruck/roof.jpg">View roof render</a>
+        <a class="down" href="#motion">Battery removal <svg viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="chapter film" id="motion">
+    <div class="heading-row">
+      <div>
+        <span class="folio">01 / Battery removal</span>
+        <h2>Open the tray.<br>Lift the near end.</h2>
+      </div>
+      <p>An empty box the size of the battery serves as the test block. With the tray open at 28°, the block hits the lip if you pull it straight out. Lift the near end 11° to clear the lip.</p>
+    </div>
+    <figure class="detail">
+      <div class="frames" style="aspect-ratio:456/202"><img src="/cybertruck/motion.svg#all" style="height:2200%;top:-1500%" width="456" height="4444" draggable="false" alt="The gray test block tilts away from the tray and clears the lip."></div>
+      <figcaption>
+        <div class="cue"><span class="mono">11°</span><h3>Lift the near end</h3></div>
+        <p class="instruction">Hold the tray still. Use your other hand to lift the near end of the test block.</p>
+        <div class="controls" role="group" aria-label="Battery removal" hidden>
+          <div class="scale">
+            <input type="range" min="0" max="30" value="24" aria-label="Removal sequence, frame by frame">
+            <div class="stops">
+              <button data-stop="0">Hold</button>
+              <button data-stop="2">Pull</button>
+              <button data-stop="6">Slide</button>
+              <button data-stop="12">Open</button>
+              <button data-stop="15">Lift</button>
+              <button data-stop="21">Out</button>
+            </div>
+          </div>
+          <button class="toggle" aria-label="Play the removal sequence" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path class="play" d="M5 2L18 10 5 18Z"/>
+              <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/>
+            </svg>
+          </button>
+          <div class="speed">
+            <div class="dial" title="Drag or use the arrow keys. Set the dial to 0× to pause.">
+              <input id="removal-rate" type="range" min="0" max="2" step="0.1" value="1.5" aria-label="Battery removal loop speed" aria-describedby="rate-help">
+              <svg viewBox="-42 -42 84 84" aria-hidden="true"></svg>
+              <span class="cap" aria-hidden="true"></span>
+            </div>
+            <div class="readout">
+              <label for="removal-rate">Loop speed</label>
+              <span class="value" aria-hidden="true">1.5×</span>
+            </div>
+          </div>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="comparison">
+      <div>
+        <h3>A 1.20 mm recess</h3>
+        <p>I lowered the tray surface next to the hinge. The tightest point moved from the base of the test block to the far lip. The circles mark the smallest gap at 11° in each model. I still need to check the fit on the bench.</p>
+      </div>
+      <!-- Matching sections at X = −20 mm. -->
+      <figure>
+        <svg viewBox="48 93 20.8 14.4" role="img" aria-label="R05. The bottom corner of the test block almost touches the tray.">
+          <path class="bed" d="M48 94.5 H50.4 V102.5 H68.8 V106.5 H48Z"/>
+          <path class="dummy" d="M51.35843 93 L53.17647 102.35302 L68.8 99.31611 V93Z"/>
+          <circle class="halo" cx="53.17647" cy="102.42651" r=".95"/>
+          <circle class="target" cx="53.17647" cy="102.42651" r=".95"/>
+          <path class="measure" d="M53.17647 102.35302 V102.5"/>
+        </svg>
+        <figcaption><span>R05</span>0.147 mm</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="48 93 20.8 14.4" role="img" aria-label="R06. The far lip sits closest to the test block.">
+          <path class="bed" d="M48 94.5 H50.4 V103.7 H59 L62 102.5 H68.8 V106.5 H48Z"/>
+          <path class="dummy" d="M51.35843 93 L53.17647 102.35302 L68.8 99.31611 V93Z"/>
+          <path d="M50.4 102.5 H62" fill="none" stroke="var(--muted)" stroke-width=".065" stroke-dasharray=".20 .16"/>
+          <circle class="halo" cx="51" cy="94.383" r=".95"/>
+          <circle class="target" cx="51" cy="94.383" r=".95"/>
+          <path class="measure" d="M50.4 94.5 l1.20449 -.23413"/>
+        </svg>
+        <figcaption><span>R06</span>1.227 mm</figcaption>
+      </figure>
+    </div>
+    <div class="caption">
+      <span>Both sections use the same scale. The test block is above the tray.</span>
+      <a href="/cybertruck/bench.html#section" class="external">Full section</a>
+      <a href="/cybertruck/model/index.html" class="external">3D model</a>
+    </div>
+  </section>
+  <section class="chapter" id="parts">
+    <div class="heading-row">
+      <div>
+        <span class="folio">02 / Prototype</span>
+        <h2>17 parts on 6 plates</h2>
+      </div>
+      <p>After the fit test, I reduced the hinge bore from 6.50 mm to 6.30 mm. I printed 15 parts in white PLA. I still need to print the backplate and cable cover.</p>
+    </div>
+    <div class="plates">
+      <button type="button" class="plate" aria-haspopup="dialog" aria-label="Plate 01. Hinges. 6 parts. Printed. Open drawing.">
+        <img src="/cybertruck/parts/01.svg" alt="Two carriers, two guards and two pivot keys." width="240" height="156">
+        <span class="meta">
+          <span class="mono">01</span><strong>Hinges</strong><span>6 parts</span>
+          <span class="print-state printed">Printed</span>
+        </span>
+      </button>
+      <button type="button" class="plate" aria-haspopup="dialog" aria-label="Plate 02. Battery tray. 1 part. Printed. Open drawing.">
+        <img src="/cybertruck/parts/02.svg" alt="Finger recesses on both sides let you change your grip." width="240" height="156">
+        <span class="meta">
+          <span class="mono">02</span><strong>Battery tray</strong><span>1 part</span>
+          <span class="print-state printed">Printed</span>
+        </span>
+      </button>
+      <button type="button" class="plate" aria-haspopup="dialog" aria-label="Plate 03. Latch. 4 parts. Printed. Open drawing.">
+        <img src="/cybertruck/parts/03.svg" alt="Housing, faceplate, bolt and thumb slide." width="240" height="156">
+        <span class="meta">
+          <span class="mono">03</span><strong>Latch</strong><span>4 parts</span>
+          <span class="print-state printed">Printed</span>
+        </span>
+      </button>
+      <button type="button" class="plate" aria-haspopup="dialog" aria-label="Plate 04. Plug clamp. 4 parts. Printed. Open drawing.">
+        <img src="/cybertruck/parts/04.svg" alt="Two guide rails, a shoe and a clamp." width="240" height="156">
+        <span class="meta">
+          <span class="mono">04</span><strong>Plug clamp</strong><span>4 parts</span>
+          <span class="print-state printed">Printed</span>
+        </span>
+      </button>
+      <button type="button" class="plate" aria-haspopup="dialog" aria-label="Plate 05. Backplate. 1 part. Pending. Open drawing.">
+        <img src="/cybertruck/parts/05.svg" alt="The backplate holds the hinges, rails and latch." width="240" height="156">
+        <span class="meta">
+          <span class="mono">05</span><strong>Backplate</strong><span>1 part</span>
+          <span class="print-state">Pending</span>
+        </span>
+      </button>
+      <button type="button" class="plate" aria-haspopup="dialog" aria-label="Plate 06. Cable cover. 1 part. Pending. Open drawing.">
+        <img src="/cybertruck/parts/06.svg" alt="Ribs separate the cable loops. The cover sits flush with the tray." width="240" height="156">
+        <span class="meta">
+          <span class="mono">06</span><strong>Cable cover</strong><span>1 part</span>
+          <span class="print-state">Pending</span>
+        </span>
+      </button>
+    </div>
+    <dialog id="drawing" aria-labelledby="drawing-title">
+      <div class="drawing-bar">
+        <h3 id="drawing-title" aria-live="polite"></h3>
+        <form method="dialog"><button autofocus>Close</button></form>
+      </div>
+      <img src="/cybertruck/parts/01.svg" alt="">
+      <div class="drawing-bar">
+        <button type="button" data-step="-1">← Previous</button>
+        <button type="button" data-step="1">Next →</button>
+      </div>
+    </dialog>
+    <div class="caption">
+      <span>The drawings show all 17 parts. Each plate has its own scale. Plate 00 holds the fit samples.</span>
+      <a href="/cybertruck/bench.html#print-log" class="external">Print log</a>
+      <a href="/cybertruck/bench.html#hinge" class="external">Hinge fit</a>
+    </div>
+  </section>
+  <section class="chapter catalog" id="files">
+    <div>
+      <span class="folio">03 / Engineering</span><h2>Bench files</h2>
+      <p>The model includes all 17 parts and two fit samples. It uses the original 6.50 mm hinge bore. I reduced the bore to 6.30 mm for the white PLA trial.</p>
+      <p><strong class="warning">Bench use only</strong> I have not tested the load capacity. Never suspend the mount, install it in a vehicle or apply power. Use a light, empty test block and a dummy plug. Support the parts from below over a padded catch tray.</p>
+    </div>
+    <div class="limits">
+      <p>The Mini, rails and suction cups show positions only. A 6.5 mm gap separates the rails from the backplate. The design has no independent fall protection. The plug can slip. The latch can look closed without engaging.</p>
+    </div>
+    <div class="resources">
+      <a href="/cybertruck/starlink-mini-r06.3mf" download><span>Download R06 <small>6.50 mm bore</small></span>3MF</a>
+      <a href="/cybertruck/model/index.html"><span>Explore the assembly</span>3D</a>
+      <a href="/cybertruck/bench.html#parts"><span>Parts and hardware</span>R06</a>
+      <a href="/cybertruck/bench.html#assembly"><span>Bench guide</span>R06</a>
+      <a href="/cybertruck/bench.html#records"><span>Verification notes</span>R06</a>
+      <p>Geometry only. The seven groups use a 330 × 320 mm plate layout. Some slicers show a single build. Check the layout and choose your own printer profile before slicing. The original profile reported tool command errors.</p>
+    </div>
+  </section>
+</main>
+<footer><span>Wayne Wen</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

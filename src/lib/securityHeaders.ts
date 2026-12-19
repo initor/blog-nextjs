@@ -1,7 +1,6 @@
 /**
- * Response headers for every route, plus the one exception the design section needs:
- * piece files may be framed by the site's own pages. Consumed by next.config.ts, so
- * this file must not use the @/ path alias.
+ * Response headers for every route, including the framing exception for design pieces.
+ * Consumed by next.config.ts, so this file must not use the @/ path alias.
  */
 
 export interface HeaderRule {
@@ -57,6 +56,10 @@ export function securityHeaderRules(isDev: boolean): HeaderRule[] {
         { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         { key: 'X-Robots-Tag', value: 'noindex, indexifembedded' },
       ],
+    },
+    {
+      source: '/cybertruck/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     },
   ];
 }

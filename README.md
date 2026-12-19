@@ -93,6 +93,10 @@ Posts you want to hide from the blog list but keep accessible via direct URL. Us
 2. The post disappears from `/blog` but remains accessible at `/archive/[slug]`
 3. View all archived posts at `/archive`
 
+### Standalone portfolio
+
+The Cybertruck portfolio at `/cybertruck` is public by direct URL. Keep it out of navigation, the sitemap and the feed. The static route serves `src/app/cybertruck/portfolio.html` with local assets in `public/cybertruck/`. The standalone documents use the blog avatar and local copies of the blog fonts listed in `public/cybertruck/fonts.css`. Keep the notes and illustrations in English. The single R06 3MF download contains geometry without printer settings or toolpaths.
+
 ### Design Pieces (`/design`)
 
 Self-contained HTML pieces, each shown unchanged in a frame on its own page. A piece is a folder plus a note:

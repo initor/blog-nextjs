@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <title>R06 bench notes · Starlink Mini roof mount · Wayne Wen</title>
+  <link rel="stylesheet" href="/cybertruck/fonts.css">
+  <link rel="stylesheet" href="/cybertruck/studio.css">
+  <link rel="stylesheet" href="/cybertruck/guide.css">
+</head>
+<body id="top">
+<header>
+  <a href="/"><img src="/wawen_logo.png" width="32" height="32" alt="Wayne Wen home"></a>
+  <a href="/cybertruck#files">← Bench files</a>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <span class="folio">Starlink Mini / R06</span>
+      <h1>Bench notes</h1>
+    </div>
+    <p><strong>Keep the prototype on the bench, outside the vehicle, with power off.</strong> Support the backplate and tray separately from below, with a padded catch tray underneath. Use only an empty paper box and a dummy plug. Never suspend, load, power or install the mount.</p>
+  </div>
+  <nav aria-label="Bench notes">
+    <a href="#section">Tray section</a>
+    <a href="#hinge">Hinge fit</a>
+    <a href="#print-log">Print log</a>
+    <a href="#parts">Parts list</a>
+    <a href="#assembly">Assembly</a>
+    <a href="#records">Verification</a>
+  </nav>
+
+  <section id="section" aria-labelledby="section-title">
+    <div>
+      <span class="folio">01 / Tray section</span>
+      <h2 id="section-title">Where the box clears the tray</h2>
+      <p>I lowered the floor next to the hinge by 1.20&nbsp;mm. That left 2.80&nbsp;mm of material under the recess. The smallest gap shifted from the bottom corner of the box to the far lip.</p>
+    </div>
+    <div>
+      <div class="cuts">
+        <figure>
+          <svg viewBox="0 0 312 216" role="img" aria-label="R05. The corner of the tilted box passes 0.147 mm above the flat floor.">
+            <g transform="scale(15) translate(-48 -93)">
+              <path class="bed" d="M48 94.5H50.4V102.5H68.8V106.5H48Z"/>
+              <path class="dummy" d="M51.35843 93L53.17647 102.35302 68.8 99.31611V93Z"/>
+              <path class="measure" d="M53.17647 102.35302V102.5"/>
+            </g>
+            <path class="leader" d="M78 141l32-44h14"/>
+            <text x="130" y="101">Box corner</text>
+            <text x="214" y="183">Tray</text>
+          </svg>
+          <figcaption><span>R05</span>0.147 mm</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 312 216" role="img" aria-label="R06. The closest point is now the top of the far lip. The dashed line shows the previous tray floor.">
+            <g transform="scale(15) translate(-48 -93)">
+              <path class="bed" d="M48 94.5H50.4V103.7H59L62 102.5H68.8V106.5H48Z"/>
+              <path class="dummy" d="M51.35843 93L53.17647 102.35302 68.8 99.31611V93Z"/>
+              <path class="measure" d="M50.4 94.5l1.20449-.23413"/>
+            </g>
+            <path class="leader" d="M36 142.5H210" stroke-dasharray="3 3"/>
+            <path class="leader" d="M44 22l34 33h16M138 160.5v-61h18M133 142.5h10m-10 18h10"/>
+            <text x="100" y="60">Far lip</text>
+            <text x="162" y="104">1.20 mm</text>
+            <text x="59" y="191">2.80 mm floor</text>
+          </svg>
+          <figcaption><span>R06</span>1.227 mm</figcaption>
+        </figure>
+      </div>
+      <p class="small">Both cuts use the same scale at X = −20&nbsp;mm. The box sits above the tray. The near end is to the right. The dashed line marks the old floor.</p>
+      <p>These gaps come from a 92&nbsp;mm pull in the model. The tray opens 28° and the box tilts up 11° relative to the tray. That puts the pull at 17° below the closed tray. At 20.5° the box hits the lip.</p>
+    </div>
+  </section>
+
+  <section id="hinge" aria-labelledby="hinge-title">
+    <div>
+      <span class="folio">02 / Hinge fit</span>
+      <h2 id="hinge-title">Choosing the bore</h2>
+      <p>The downloadable 3MF keeps the original <strong>6.50&nbsp;mm</strong> carrier bore. I used <strong>6.30&nbsp;mm</strong> for the separate white PLA print. Only the main bore changed. The pins, curved slot and tray holes stayed the same.</p>
+    </div>
+    <div>
+      <figure class="coupon">
+        <svg viewBox="-1 -1 50 31" role="img" aria-label="Slotted test piece 00B seen from above. From left to right the bores measure 6.30, 6.40 and 6.50 mm in the design.">
+          <rect x="0" y="0" width="48" height="25.5" rx="3"/>
+          <rect x=".6" y=".6" width="46.8" height="24.3" rx="2.4"/>
+          <g fill="currentColor" stroke="none">
+            <path id="slot" d="M2.91 5.07A15.25 15.25 0 0 1 14.35 3.12L13.36 7.51A10.75 10.75 0 0 0 5.3 8.87Z"/>
+            <use href="#slot" x="15"/>
+            <use href="#slot" x="30"/>
+            <circle cx="11" cy="18" r="3.15"/>
+            <circle cx="26" cy="18" r="3.2"/>
+            <circle cx="41" cy="18" r="3.25"/>
+            <rect x="23.5" y="23.35" width="5" height="1" rx=".5"/>
+          </g>
+          <g class="dimensions">
+            <text x="11" y="29">6.30</text>
+            <text x="26" y="29">6.40</text>
+            <text x="41" y="29">6.50</text>
+          </g>
+        </svg>
+        <figcaption>00B / Main bore diameter in mm</figcaption>
+      </figure>
+      <p>The 3MF includes the original fit sample from plate 00, with round holes for both pins. I made a separate sample, 00B, with a curved slot for the smaller pin. I tried all three bores using the same two-pin key. The key turned smoothly in the left bore with the least play.</p>
+      <p>The design leaves 0.15, 0.20 or 0.25&nbsp;mm per side around the 6.00&nbsp;mm pin, from left to right. I judged the fit by hand. I haven’t measured the printed gaps or verified the fit in PETG.</p>
+    </div>
+  </section>
+
+  <section id="print-log" aria-labelledby="print-title">
+    <div>
+      <span class="folio">03 / Print log</span>
+      <h2 id="print-title">15 of 17 parts</h2>
+      <p>I printed plates 01–04 in white PLA Basic on an H2C. The backplate and cable cover are still pending. The samples from 00 and 00B stay separate from the assembly.</p>
+    </div>
+    <div>
+      <table>
+        <caption>White PLA run · 6.30&nbsp;mm hinge carriers</caption>
+        <thead><tr><th scope="col">Plate</th><th scope="col">Group</th><th scope="col">Parts</th><th scope="col">Est. mass</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">01</th><td>Hinges</td><td>6</td><td>23.26 g</td></tr>
+          <tr><th scope="row">02</th><td>Battery tray</td><td>1</td><td>47.98 g</td></tr>
+          <tr><th scope="row">03</th><td>Latch</td><td>4</td><td>25.60 g</td></tr>
+          <tr><th scope="row">04</th><td>Plug clamp</td><td>4</td><td>23.83 g</td></tr>
+        </tbody>
+      </table>
+      <p class="small">The offline slicer estimated these masses with a 0.4&nbsp;mm nozzle, 0.20&nbsp;mm layers, three walls, 18% infill and no supports.</p>
+      <p><strong>The 3MF contains geometry only.</strong> The original PETG project’s H2C template triggered three tool command errors, even with a simple cube. Firmware behavior remains unverified. Do not send a print job with unresolved errors.</p>
+    </div>
+  </section>
+
+  <section id="parts" aria-labelledby="parts-title">
+    <div>
+      <span class="folio">04 / Parts list</span>
+      <h2 id="parts-title">Bill of materials</h2>
+      <p>The model uses 13 distinct printed shapes. The plate numbers refer to the original print layout. Plate 00 adds a fit sample and a spare two-pin key for testing only.</p>
+      <p>All dimensions are in millimeters. The hardware sizes describe the model. Thread fit, screw depth, tightening torque and pad compression still need physical checks.</p>
+    </div>
+    <div>
+      <table>
+        <caption>Printed parts · 17 total</caption>
+        <thead><tr><th scope="col">Plate</th><th scope="col">Components</th><th scope="col">Qty.</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">01</th><td>Two carriers, two guards, two pivot keys</td><td>6</td></tr>
+          <tr><th scope="row">02</th><td>Battery tray</td><td>1</td></tr>
+          <tr><th scope="row">03</th><td>Housing, faceplate, bolt, thumb slide</td><td>4</td></tr>
+          <tr><th scope="row">04</th><td>Two guide rails, shoe, lower clamp</td><td>4</td></tr>
+          <tr><th scope="row">05</th><td>Backplate</td><td>1</td></tr>
+          <tr><th scope="row">06</th><td>Cable cover</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Hardware · 26 screws and 8 hex nuts</caption>
+        <thead><tr><th scope="col">Location</th><th scope="col">Fasteners</th><th scope="col">Qty.</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cover, carriers, latch housing</th><td>Ø3 × 12 thread-forming screws</td><td>10</td></tr>
+          <tr><th scope="row">Guards</th><td>Ø3 × 16 thread-forming screws</td><td>4</td></tr>
+          <tr><th scope="row">Faceplate</th><td>M2 × 10 socket head screws</td><td>4</td></tr>
+          <tr><th scope="row">Rails</th><td>M3 × 20 socket head screws and M3 nuts</td><td>4 pairs</td></tr>
+          <tr><th scope="row">Clamp</th><td>M2 × 16 socket head screws and M2 nuts</td><td>4 pairs</td></tr>
+        </tbody>
+      </table>
+      <p>Each side of the dummy plug takes a 17.7 × 10 pad, modeled at 0.4 thick under compression. The dummy plug body measures 22.5 × 14 × 8. The light, empty box measures 159.9 × 62.7 × 38.</p>
+    </div>
+  </section>
+
+  <section id="assembly" aria-labelledby="assembly-title">
+    <div>
+      <span class="folio">05 / Assembly</span>
+      <h2 id="assembly-title">Bench manual</h2>
+      <p>This is the proposed sequence in CAD. The full assembly is untested. Keep the backplate and empty tray independently supported over a padded catch tray. Leave the cable out and power off. Stop if anything binds, flexes, cracks or turns white.</p>
+    </div>
+    <div>
+      <h3>Dry fit</h3>
+      <ol>
+        <li><strong>Plug clamp.</strong> Seat four M2 nuts in the shoe before closing the clamp around the pads and dummy plug. Seat two M3 nuts in each rail. Turn one rail 180° and bring the rails together around the T-shaped head. The clamp should travel 18&nbsp;mm to the left.</li>
+        <li><strong>Latch.</strong> With the housing slot facing up, retract the bolt to the left, tip pointing right. Fit the thumb slide and faceplate. Check the full travel before attaching the housing to the backplate. Leave the bolt retracted.</li>
+        <li><strong>Hinges.</strong> Center the empty tray between the carriers. Insert each key from the outside, with the large pin in the round bore and the small pin at the closed end of the slot. The thin end of each guard covers the key.</li>
+        <li><strong>Cover.</strong> Face the channels toward the backplate. All four tabs should line up without bending the cover.</li>
+      </ol>
+      <h3>Check the motion</h3>
+      <p>Start with the empty tray. For a second pass, use only the paper box. Slide the clamp left and look directly at the dummy plug. It can stay put while the clamp moves. Once the plug clears, move the thumb slide 4&nbsp;mm away, 11&nbsp;mm left and 4&nbsp;mm back. Check that the bolt clears the tray.</p>
+      <p>Lower the supported tray to 28°. Lift the near end of the box about 12&nbsp;mm. Pause to change hands, then pull along the box at the angle shown in the <a href="#section">tray section</a>. Stop if you lose your grip or the box catches.</p>
+      <p><strong>Check the bolt itself.</strong> Retract it fully before closing the tray. Align the seam, then move the slide 4&nbsp;mm away, 11&nbsp;mm right and 4&nbsp;mm back. The thumb slide can return to its starting position even when the bolt misses the hole.</p>
+    </div>
+  </section>
+
+  <section id="records" aria-labelledby="records-title">
+    <div>
+      <span class="folio">06 / Verification</span>
+      <h2 id="records-title">What the model checks</h2>
+      <p>The physical evidence covers sample fit and partial printing. I haven’t verified the complete mechanism, holding force, load capacity, heat resistance or vibration performance.</p>
+    </div>
+    <div>
+      <h3>Clearance and access</h3>
+      <p>Across the closed, open and empty CAD assemblies, 4,401 pairwise checks found no overlap above 0.00001&nbsp;mm³. All 26 screw paths and eight nut insertion paths cleared in the model. Those checks omit tool handles, thread forces and printed tolerances.</p>
+      <h3>Limits of the mechanism</h3>
+      <p>Lowering the box by just 1&nbsp;mm relative to the tray reduces the modeled removal gap to 0.347&nbsp;mm. With the tray open, the bolt can extend fully and still miss the tray by 27.97&nbsp;mm.</p>
+      <h3>No vehicle tests</h3>
+      <p>The Mini, side rails and suction cups only illustrate placement. No connector bridges the 6.5&nbsp;mm gap between the rails and backplate. The design has no independent fall protection.</p>
+    </div>
+  </section>
+</main>
+<footer><a href="/cybertruck#files">← Bench files</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
