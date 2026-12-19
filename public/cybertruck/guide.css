@@ -9,6 +9,15 @@ header {
   height: auto;
   flex-wrap: wrap;
 }
+figure img {
+  width: 100%;
+  height: auto;
+}
+@media (prefers-color-scheme: dark) {
+  figure img {
+    filter: invert(.84) brightness(1.34);
+  }
+}
 footer {
   width: 100%;
 }
