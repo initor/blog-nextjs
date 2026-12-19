@@ -1,0 +1,251 @@
+body {
+  width: min(var(--width), 76rem);
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+header {
+  min-height: clamp(4rem, 7vw, 6rem);
+  height: auto;
+  flex-wrap: wrap;
+}
+footer {
+  width: 100%;
+}
+footer a {
+  padding-block: .7rem;
+}
+a:hover,
+p a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.intro, section {
+  display: grid;
+  grid-template-columns: minmax(0, 37fr) minmax(0, 55fr);
+  column-gap: 8%;
+  row-gap: 1.5rem;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.intro {
+  align-items: center;
+}
+h1 {
+  font-size: clamp(2.75rem, 5.45vw, 4.75rem);
+}
+h2 {
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  text-wrap: balance;
+}
+h3, caption {
+  color: var(--ink);
+  font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+  line-height: 1.3;
+}
+nav {
+  justify-content: space-between;
+  gap: .5rem;
+  border-top: 1px solid var(--line);
+}
+nav a:nth-child(n) {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: .6em;
+  font-size: .95rem;
+}
+nav a::after {
+  content: '↓';
+  color: var(--muted);
+}
+section {
+  border-top: 1px solid var(--line);
+}
+p, li {
+  text-wrap: pretty;
+}
+p + p, h2 + p, table + p, li + li, ol {
+  margin-top: 1.1rem;
+}
+h3 + p {
+  margin-top: .55rem;
+}
+p + h3, ol + h3, table + table {
+  margin-top: 2rem;
+}
+section > div:first-child p, .small, .coupon figcaption, thead {
+  color: var(--muted);
+}
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.small, .coupon figcaption {
+  font-size: .875rem;
+  margin-top: 1rem;
+}
+.cuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+}
+.cuts svg, .coupon svg {
+  width: 100%;
+  background: color-mix(in srgb, currentColor 3%, var(--paper));
+}
+.cuts text {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  fill: currentColor;
+}
+.cuts .bed {
+  fill: var(--line);
+  stroke: var(--muted);
+}
+.cuts .dummy {
+  fill: var(--hair);
+  fill-opacity: .56;
+  stroke: currentColor;
+}
+.cuts .leader {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+}
+.cuts figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .75rem;
+  font: .915rem/1.5 var(--font-mono);
+}
+.cuts span {
+  color: var(--muted);
+}
+.coupon {
+  max-width: 25rem;
+  margin: auto auto 1.5rem;
+  text-align: center;
+}
+.coupon svg {
+  background: none;
+  fill: none;
+  stroke: var(--hair);
+  stroke-width: .12;
+}
+.coupon .dimensions {
+  fill: currentColor;
+  stroke: none;
+  text-anchor: middle;
+  font: 2px var(--font-mono);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+  text-align: left;
+  line-height: 1.45;
+}
+caption {
+  text-align: left;
+  padding-bottom: .5rem;
+}
+th, td {
+  padding: .75rem 1rem .75rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-weight: 400;
+}
+thead {
+  font-size: .875rem;
+}
+tr > :last-child {
+  text-align: right;
+  padding-right: 0;
+  white-space: nowrap;
+}
+ol {
+  padding-left: 1.6rem;
+}
+li {
+  padding-left: .5rem;
+}
+li::marker {
+  color: var(--muted);
+  font: .93rem var(--font-mono);
+}
+@media (max-width: 58rem) {
+  body {
+    max-width: 40rem;
+  }
+  .intro, section {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 2.75rem;
+  }
+  .folio {
+    margin-bottom: .7rem;
+  }
+  .intro {
+    padding-top: 2rem;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 1rem;
+    padding-block: .5rem;
+  }
+  nav a:nth-child(n) {
+    min-height: 2.9rem;
+    font-size: .9rem;
+  }
+}
+@media (max-width: 36rem) {
+  nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cuts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    max-width: 21rem;
+    margin-inline: auto;
+  }
+  table {
+    font-size: .9rem;
+  }
+  th, td {
+    padding-right: .5rem;
+  }
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: black;
+    --paper: white;
+    --line: #ddd;
+    --muted: #333;
+    --hair: #999;
+  }
+  body {
+    width: 100%;
+    max-width: none;
+    font-size: 11pt;
+  }
+  nav, footer, header {
+    display: none;
+  }
+  .intro, section {
+    display: block;
+    padding-block: 1.5rem;
+    break-inside: avoid;
+  }
+  h1, h2 {
+    font-size: 20pt;
+    margin-bottom: 1rem;
+  }
+  .cuts {
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+  }
+  table, figure, li {
+    break-inside: avoid;
+  }
+}

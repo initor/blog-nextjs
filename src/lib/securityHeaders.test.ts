@@ -32,7 +32,12 @@ describe('contentSecurityPolicy', () => {
 });
 
 describe('securityHeaderRules', () => {
-  const [site, piece] = securityHeaderRules(false);
+  const [site, piece, portfolio] = securityHeaderRules(false);
+
+  it('keeps the portfolio and its assets out of search results', () => {
+    expect(portfolio.source).toBe('/cybertruck/:path*');
+    expect(header(portfolio, 'X-Robots-Tag')).toBe('noindex, nofollow');
+  });
 
   it('keeps the site-wide rule exactly as it was', () => {
     expect(site).toEqual({
