@@ -5,13 +5,14 @@ import { GET } from './route'
 
 const root = '/cybertruck'
 const folio = root + '/folio'
+const study = root + '/screwless'
 const sharedIcons = new Set(['/wawen_logo.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
 const asset = (path: string) => readFileSync(join(process.cwd(), 'public', path))
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html')
 const privateText = /\p{Script=Han}|\/Users\/|\/private\/tmp\//u
 
 describe('Cybertruck portfolio', () => {
-  it('shows Folio II with two films and separate mount and latch downloads', async () => {
+  it('shows the screwless design, four fit studies and the complete assembly', async () => {
     const response = await GET()
     expect(response.headers.get('content-type')).toContain('text/html')
     const doc = parse(await response.text())
@@ -22,14 +23,22 @@ describe('Cybertruck portfolio', () => {
       'files',
     ])
     const downloads = Array.from(doc.querySelectorAll('a[download]'), link => link.getAttribute('href'))
-    expect(downloads).toEqual([folio + '/folio-ii.3mf', folio + '/folio-latch.3mf'])
-    for (const file of downloads) {
-      const data = asset(file!)
+    const files = ['Cup-fit', 'Frame-fit', 'Hinge-fit', 'Latch-fit', 'Folio-Screwless-H2C']
+    expect(downloads).toEqual([...files.map(name => study + '/' + name + '.3mf'), study + '/Folio-Screwless.step'])
+    for (const name of files) {
+      const data = asset(study + '/' + name + '.3mf')
       expect(data.subarray(0, 4).toString('hex')).toBe('504b0304')
       expect(data.includes(Buffer.from('3D/3dmodel.model'))).toBe(true)
       expect(data.includes(Buffer.from('.gcode'))).toBe(false)
     }
-    expect(doc.querySelectorAll('.plate')).toHaveLength(6)
+    const step = asset(study + '/Folio-Screwless.step').toString()
+    expect(step.match(/MANIFOLD_SOLID_BREP\(/g)).toHaveLength(42)
+    expect(step).not.toMatch(privateText)
+    expect(Array.from(doc.querySelectorAll('#parts .joints a'), a => a.getAttribute('href')))
+      .toEqual(['cup', 'frame', 'hinge', 'latch', 'plug', 'release'].map(id => root + '/model/index.html#' + id))
+    for (const el of doc.querySelectorAll('img:not(header img), video')) {
+      expect(el.getAttribute('src')).toMatch(/^\/cybertruck\/screwless\//)
+    }
     expect(doc.querySelector('.dial')).toBeNull()
     expect(doc.querySelectorAll('video[muted][loop][playsinline]')).toHaveLength(2)
     expect(doc.querySelector('nav .external')?.getAttribute('href')).toBe(root + '/model/index.html')
@@ -39,7 +48,7 @@ describe('Cybertruck portfolio', () => {
   it('provides a closed mount and four matching SVG layers for the assembly loop', async () => {
     const doc = parse(await (await GET()).text())
     const assembly = doc.querySelector('button.assembly[disabled]')
-    const src = folio + '/mount.svg'
+    const src = study + '/art/hero.svg'
     expect(assembly?.querySelector('.portrait')?.getAttribute('src')).toBe(src)
     const svg = new DOMParser().parseFromString(asset(src).toString(), 'image/svg+xml')
     const views = Array.from(svg.querySelectorAll('view'), view => view.id)
@@ -53,6 +62,9 @@ describe('Cybertruck portfolio', () => {
     for (const html of [
       await (await GET()).text(),
       asset(root + '/bench.html').toString(),
+      asset(study + '/hands.html').toString(),
+      asset(study + '/assembly.html').toString(),
+      asset(study + '/plates.html').toString(),
       asset(folio + '/hands.html').toString(),
       asset(folio + '/assembly.html').toString(),
       asset(folio + '/plates.html').toString(),
@@ -69,6 +81,12 @@ describe('Cybertruck portfolio', () => {
       ...[
         '/bench.html',
         '/model/index.html',
+        '/screwless/hands.html',
+        '/screwless/assembly.html',
+        '/screwless/plates.html',
+        '/folio/index.html',
+        '/folio/model/index.html',
+        '/folio/bench.html',
         '/folio/hands.html',
         '/folio/assembly.html',
         '/folio/plates.html',
@@ -119,12 +137,33 @@ describe('Cybertruck portfolio', () => {
     }
   })
 
-  it('can load four Folio II poses from the same mesh file', () => {
-    const base = folio + '/model/'
+  it('keeps the earlier Folio II drawings and downloads with their own guides and viewer', () => {
+    const overview = parse(asset(folio + '/index.html').toString())
+    expect(overview.querySelectorAll('.plate')).toHaveLength(6)
+    expect(Array.from(overview.querySelectorAll('a[download]'), a => a.getAttribute('href')))
+      .toEqual([folio + '/folio-ii.3mf', folio + '/folio-latch.3mf'])
+    for (const file of ['index', 'assembly', 'hands', 'plates', 'bench', 'model/index']) {
+      const page = parse(asset(folio + '/' + file + '.html').toString())
+      for (const a of page.querySelectorAll('a[href^="/cybertruck"]')) {
+        expect(a.getAttribute('href'), file).toMatch(/^\/cybertruck\/folio\//)
+      }
+    }
+  })
+
+  it.each([study, folio])('can load four poses from one mesh file in %s', (folder) => {
+    const base = folder + '/model/'
     const manifest = asset(base + 'geometry.json').toString()
     expect(manifest).not.toMatch(privateText)
-    const { poses, sizes } = JSON.parse(manifest)
+    const { poses, sizes, joints } = JSON.parse(manifest)
     expect(Object.keys(poses).sort()).toEqual(['empty', 'loaded', 'park', 'release'])
+    if (folder === study) {
+      expect(Object.keys(joints).sort()).toEqual(['cup', 'frame', 'hinge', 'latch', 'plug'])
+      for (const pose of Object.keys(poses)) {
+        const custom = poses[pose].filter((part: { ref: boolean }) => !part.ref)
+        expect(custom).toHaveLength(42)
+        expect(custom.filter((part: { mat: string }) => part.mat === 'rubber')).toHaveLength(6)
+      }
+    }
     // Each vertex carries a position and normal, each triangle three 32-bit indices.
     const bytes = sizes.reduce((sum: number, [vertices, triangles]: number[]) =>
       sum + vertices * 24 + triangles * 12, 0)

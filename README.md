@@ -96,11 +96,12 @@ Posts you want to hide from the blog list but keep accessible via direct URL. Us
 ### Standalone portfolio
 
 The Cybertruck portfolio at `/cybertruck` is public by direct URL. Keep it out of navigation, the sitemap and the feed. The static route serves `src/app/cybertruck/portfolio.html` with local assets in `public/cybertruck/`. The standalone documents use the blog avatar and local copies of the blog fonts listed in `public/cybertruck/fonts.css`. Keep the notes and illustrations in English.
-Folio II uses the illustrations, films and model in `public/cybertruck/folio/`. The opening loop uses four views in `mount.svg` and shows the closed mount when motion is reduced or JavaScript is off. Click the illustration or focus it and press Space to pause or resume. Keep the viewer at `/cybertruck/model/index.html` and the latch study at `/cybertruck/bench.html` in sync with the main page.
 
-The Folio II 3MF opens as a four-plate H2C project in Bambu Studio. It contains 34 custom parts. The seven-piece latch fixture has a separate geometry-only 3MF. Neither file contains toolpaths. Keep the printing hold in place until the slicer errors are resolved.
+Screwless Folio II uses the illustrations, films, model and guides in `public/cybertruck/screwless/`. The opening loop uses four views in `art/hero.svg`. Reduced motion and disabled JavaScript show the closed mount. Click the illustration or press Space while focused to pause or resume. The joint drawings link to the viewer at `/cybertruck/model/index.html`. Keep the latch study at `/cybertruck/bench.html` in sync.
 
-The unlinked V1 archive starts at `/cybertruck/v1.html`. It keeps its R06 guide, viewer and original 3MF. Run `npm test -- src/app/cybertruck/route.test.ts` to check both versions.
+The H2C project groups 36 rigid parts and 6 flexible inserts on four plates. The STEP file holds the same 42 parts in assembly position. The cup, frame, hinge and latch each have a separate 3MF fit sample. Keep the printing hold visible. The slicer still reports errors and the design has no physical tests.
+
+The unlisted archives at `/cybertruck/folio/index.html` and `/cybertruck/v1.html` keep the earlier Folio II and R06 downloads, guides and models together. The pages share the original Folio stylesheet and playback script. Run `npm test -- src/app/cybertruck/route.test.ts` to check the current page and both archives.
 
 ### Design Pieces (`/design`)
 

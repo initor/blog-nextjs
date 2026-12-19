@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <title>Screwless Folio II plate layout · Starlink Mini roof mount · Wayne Wen</title>
+  <link rel="stylesheet" href="/cybertruck/fonts.css">
+  <link rel="stylesheet" href="/cybertruck/folio/studio.css">
+  <link rel="stylesheet" href="/cybertruck/guide.css">
+</head>
+<body>
+<header>
+  <a href="/"><img src="/wawen_logo.png" width="32" height="32" alt="Wayne Wen home"></a>
+  <a href="/cybertruck#files">← Bench files</a>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <span class="folio">Screwless Folio II / Starlink Mini</span>
+      <h1>Four plates</h1>
+    </div>
+    <div>
+      <p>Open the <a href="/cybertruck/screwless/Folio-Screwless-H2C.3mf" download>H2C file</a> as a project in Bambu Studio to see all 42 parts on four plates. The <a href="/cybertruck/model/index.html">3D model</a> also shows the Mini, four intact suction cups, the battery and cable. Those stay off the plates.</p>
+      <p><strong>Hold printing.</strong> The project contains geometry and placement only. I haven’t printed or tested the parts. The <a href="#checks">slicer checks</a> still report errors.</p>
+    </div>
+  </div>
+  <section>
+    <div>
+      <span class="folio">01 / 1 part</span>
+      <h2>Shell</h2>
+      <p>The shell measures 292 × 300&nbsp;mm. The outer face rests on the bed. Its curved edge leaves just 4&nbsp;mm on either side within the shared nozzle range.</p>
+    </div>
+    <figure>
+      <img src="/cybertruck/screwless/art/plate-1.svg" width="640" height="480" alt="The shell fills most of the first plate with the cable supports facing up.">
+    </figure>
+  </section>
+  <section>
+    <div>
+      <span class="folio">02 / 1 part</span>
+      <h2>Frame</h2>
+      <p>The plug dock touches the bed. The main rails start 15.5&nbsp;mm above it. This 291 × 304&nbsp;mm frame needs extensive support, particularly around the sockets.</p>
+    </div>
+    <figure>
+      <img src="/cybertruck/screwless/art/plate-2.svg" width="640" height="480" alt="The single frame includes the two rails and the plug dock.">
+    </figure>
+  </section>
+  <section>
+    <div>
+      <span class="folio">03 / 34 parts</span>
+      <h2>Door and fittings</h2>
+      <p>The door shares a plate with the latch, split pivots, clips, keys and cup fittings. The split arms lie on their sides so they can flex within a layer.</p>
+    </div>
+    <figure>
+      <img src="/cybertruck/screwless/art/plate-3.svg" width="640" height="480" alt="The battery door and 33 rigid fittings share the third plate.">
+    </figure>
+  </section>
+  <section>
+    <div>
+      <span class="folio">04 / 6 parts</span>
+      <h2>Pads and liners</h2>
+      <p>Four pads sit between the Mini and the frame. Two 1.2&nbsp;mm liners wrap the plug. I grouped these six parts so I can test flexible materials separately.</p>
+    </div>
+    <figure>
+      <img src="/cybertruck/screwless/art/plate-4.svg" width="640" height="480" alt="Four studded pads and two short liners sit at the center of the fourth plate.">
+    </figure>
+  </section>
+  <section id="checks">
+    <div>
+      <span class="folio">Offline checks</span>
+      <h2>What the slicer found</h2>
+      <p>The four fit samples are separate. The cup and frame files each open as one H2C plate. The hinge and latch files contain only the sample geometry.</p>
+    </div>
+    <div>
+      <p>The 0.20&nbsp;mm shell slice reported a floating infill error (ZFiller). A separate 0.24&nbsp;mm test on the shell cleared that error. The stock H2C profile still flagged T1001, T65535 and T65279.</p>
+      <p>These files contain no toolpaths. Fit, material choice, heat and retention remain untested. Keep any bench mockups unpowered and supported from below. Never suspend the assembly or install it in a vehicle.</p>
+    </div>
+  </section>
+</main>
+<footer><a href="/cybertruck#files">← Bench files</a><a href="/cybertruck/screwless/assembly.html">Assembly notes ↗</a></footer>
+</body>
+</html>
