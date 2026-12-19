@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gunzipSync } from 'node:zlib'
+import { getRedirectUrl, unstable_getResponseFromNextConfig } from 'next/experimental/testing/server'
+import nextConfig from '../../../next.config'
 import { GET } from './route'
 
-const root = '/cybertruck'
+const root = '/starglass'
+const origin = 'https://www.waynewen.com'
 const folio = root + '/folio'
 const study = root + '/screwless'
 const sharedIcons = new Set(['/wawen_logo.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
@@ -11,7 +14,25 @@ const asset = (path: string) => readFileSync(join(process.cwd(), 'public', path)
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html')
 const privateText = /\p{Script=Han}|\/Users\/|\/private\/tmp\//u
 
-describe('Cybertruck portfolio', () => {
+describe('StarGlass portfolio', () => {
+  it.each(['', '/model/index.html?view=loaded', '/screwless/Folio-Screwless-H2C.3mf', '/folio/index.html'])(
+    'permanently redirects /cybertruck%s to the same resource under StarGlass',
+    async suffix => {
+      const response = await unstable_getResponseFromNextConfig({ url: origin + '/cybertruck' + suffix, nextConfig })
+      expect(response.status).toBe(308)
+      expect(getRedirectUrl(response)).toBe(origin + root + suffix)
+    },
+  )
+
+  it('uses the StarGlass name and URL for the current mount and share preview', async () => {
+    const doc = parse(await (await GET()).text())
+    expect(doc.querySelector('h1')?.textContent).toBe('StarGlass')
+    expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(origin + root)
+    expect(doc.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(origin + root)
+    expect(doc.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(doc.title)
+    expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(origin + study + '/roof.jpg')
+  })
+
   it('shows the screwless design, four fit studies and the complete assembly', async () => {
     const response = await GET()
     expect(response.headers.get('content-type')).toContain('text/html')
@@ -25,6 +46,8 @@ describe('Cybertruck portfolio', () => {
     const downloads = Array.from(doc.querySelectorAll('a[download]'), link => link.getAttribute('href'))
     const files = ['Cup-fit', 'Frame-fit', 'Hinge-fit', 'Latch-fit', 'Folio-Screwless-H2C']
     expect(downloads).toEqual([...files.map(name => study + '/' + name + '.3mf'), study + '/Folio-Screwless.step'])
+    expect(Array.from(doc.querySelectorAll('a[download^="StarGlass"]'), link => link.getAttribute('download')))
+      .toEqual(['StarGlass-H2C.3mf', 'StarGlass.step'])
     for (const name of files) {
       const data = asset(study + '/' + name + '.3mf')
       expect(data.subarray(0, 4).toString('hex')).toBe('504b0304')
@@ -37,7 +60,7 @@ describe('Cybertruck portfolio', () => {
     expect(Array.from(doc.querySelectorAll('#parts .joints a'), a => a.getAttribute('href')))
       .toEqual(['cup', 'frame', 'hinge', 'latch', 'plug', 'release'].map(id => root + '/model/index.html#' + id))
     for (const el of doc.querySelectorAll('img:not(header img), video')) {
-      expect(el.getAttribute('src')).toMatch(/^\/cybertruck\/screwless\//)
+      expect(el.getAttribute('src')?.startsWith(study + '/')).toBe(true)
     }
     expect(doc.querySelector('.dial')).toBeNull()
     expect(doc.querySelectorAll('video[muted][loop][playsinline]')).toHaveLength(2)
@@ -51,6 +74,7 @@ describe('Cybertruck portfolio', () => {
     const src = study + '/art/hero.svg'
     expect(assembly?.querySelector('.portrait')?.getAttribute('src')).toBe(src)
     const svg = new DOMParser().parseFromString(asset(src).toString(), 'image/svg+xml')
+    expect(svg.querySelector('title')?.textContent).toContain('StarGlass')
     const views = Array.from(svg.querySelectorAll('view'), view => view.id)
     expect(views).toEqual(['base', 'cable', 'battery', 'shell'])
     expect(Array.from(assembly!.querySelectorAll('img[alt=""]'), layer => layer.getAttribute('src')))
@@ -97,12 +121,12 @@ describe('Cybertruck portfolio', () => {
     ])
     for (const [path, doc] of pages) {
       if (!path.endsWith('v1.html')) {
-        expect(doc.title).toContain('Folio II')
+        expect(doc.title).toContain(path.startsWith(folio + '/') ? 'Folio II' : 'StarGlass')
         expect(doc.querySelector('a[href*="v1.html"]')).toBeNull()
         expect(doc.body.textContent).not.toMatch(/R06|Horizon II/)
       }
       expect(doc.documentElement.lang).toBe('en')
-      expect(doc.querySelector('link[rel=stylesheet][href="/cybertruck/fonts.css"]')).not.toBeNull()
+      expect(doc.querySelector(`link[rel=stylesheet][href="${root}/fonts.css"]`)).not.toBeNull()
       expect(doc.querySelector('link[rel=icon][href="/favicon.svg"]')).not.toBeNull()
       expect(doc.querySelector('meta[name=robots]')?.getAttribute('content')).toContain('noindex')
       expect(doc.documentElement.outerHTML).not.toMatch(privateText)
@@ -111,14 +135,14 @@ describe('Cybertruck portfolio', () => {
         for (const key of ['src', 'poster', 'href']) {
           const ref = el.getAttribute(key)
           if (!ref || (ref === '/' && el.matches('a'))) continue
-          const url = new URL(ref, 'https://www.waynewen.com' + path)
-          expect(url.origin).toBe('https://www.waynewen.com')
+          const url = new URL(ref, origin + path)
+          expect(url.origin).toBe(origin)
           if (el.matches('a')) expect(ref).not.toMatch(/\.(pdf|svg|zip|csv|md)\b/i)
           const page = pages.get(url.pathname)
           if (page) {
             if (url.hash) expect(page.getElementById(url.hash.slice(1)), ref).not.toBeNull()
           } else {
-            if (!sharedIcons.has(url.pathname)) expect(url.pathname).toMatch(/^\/cybertruck\//)
+            if (!sharedIcons.has(url.pathname)) expect(url.pathname.startsWith(root + '/'), ref).toBe(true)
             const bytes = asset(url.pathname)
             expect(bytes.length).toBeGreaterThan(0)
             if (/\.(js|svg)$/.test(url.pathname)) expect(bytes.toString(), ref).not.toMatch(privateText)
@@ -144,8 +168,8 @@ describe('Cybertruck portfolio', () => {
       .toEqual([folio + '/folio-ii.3mf', folio + '/folio-latch.3mf'])
     for (const file of ['index', 'assembly', 'hands', 'plates', 'bench', 'model/index']) {
       const page = parse(asset(folio + '/' + file + '.html').toString())
-      for (const a of page.querySelectorAll('a[href^="/cybertruck"]')) {
-        expect(a.getAttribute('href'), file).toMatch(/^\/cybertruck\/folio\//)
+      for (const a of page.querySelectorAll(`a[href^="${root}"]`)) {
+        expect(a.getAttribute('href')?.startsWith(folio + '/'), file).toBe(true)
       }
     }
   })

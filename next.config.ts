@@ -13,6 +13,11 @@ const withMDX = createMDX({
 
 const nextConfig: import("next").NextConfig = {
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+  async redirects() {
+    return [
+      { source: "/cybertruck/:path*", destination: "/starglass/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return securityHeaderRules(isDev);
   },

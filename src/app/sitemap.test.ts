@@ -27,9 +27,9 @@ describe('sitemap', () => {
     expect(urls).not.toContain('https://waynewen.com/design');
   });
 
-  it('omits the unlisted Cybertruck portfolio', async () => {
+  it.each(['/starglass', '/cybertruck'])('omits the unlisted portfolio at %s', async (root) => {
     const urls = (await sitemap()).map((entry) => new URL(entry.url).pathname);
-    expect(urls.some((path) => path.startsWith('/cybertruck'))).toBe(false);
+    expect(urls.some((path) => path.startsWith(root))).toBe(false);
   });
 
   it('dates each piece page by its note', async () => {
