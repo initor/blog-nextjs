@@ -95,13 +95,13 @@ Posts you want to hide from the blog list but keep accessible via direct URL. Us
 
 ### Standalone portfolio
 
-The Cybertruck portfolio at `/cybertruck` is public by direct URL. Keep it out of navigation, the sitemap and the feed. The static route serves `src/app/cybertruck/portfolio.html` with local assets in `public/cybertruck/`. The standalone documents use the blog avatar and local copies of the blog fonts listed in `public/cybertruck/fonts.css`. Keep the notes and illustrations in English.
+The StarGlass portfolio at `/starglass` is public by direct URL. A permanent redirect in `next.config.ts` sends `/cybertruck` and all its subpaths to the same locations under `/starglass`. Keep it out of navigation, the sitemap and the feed. The static route serves `src/app/starglass/portfolio.html` with local assets in `public/starglass/`. The standalone documents use the blog avatar and local copies of the blog fonts listed in `public/starglass/fonts.css`. Keep the notes and illustrations in English.
 
-Screwless Folio II uses the illustrations, films, model and guides in `public/cybertruck/screwless/`. The opening loop uses four views in `art/hero.svg`. Reduced motion and disabled JavaScript show the closed mount. Click the illustration or press Space while focused to pause or resume. The joint drawings link to the viewer at `/cybertruck/model/index.html`. Keep the latch study at `/cybertruck/bench.html` in sync.
+The screwless StarGlass mount uses the illustrations, films, model and guides in `public/starglass/screwless/`. The opening loop uses four views in `art/hero.svg`. Reduced motion and disabled JavaScript show the closed mount. Click the illustration or press Space while focused to pause or resume. The joint drawings link to the viewer at `/starglass/model/index.html`. Keep the latch study at `/starglass/bench.html` in sync.
 
-The H2C project groups 36 rigid parts and 6 flexible inserts on four plates. The STEP file holds the same 42 parts in assembly position. The cup, frame, hinge and latch each have a separate 3MF fit sample. Keep the printing hold visible. The slicer still reports errors and the design has no physical tests.
+The H2C project and STEP file keep their original Folio filenames on disk to preserve shared URLs. The download links suggest StarGlass filenames. The H2C project groups 36 rigid parts and 6 flexible inserts on four plates. The STEP file holds the same 42 parts in assembly position. The cup, frame, hinge and latch each have a separate 3MF fit sample. Keep the printing hold visible. The slicer still reports errors and the design has no physical tests.
 
-The unlisted archives at `/cybertruck/folio/index.html` and `/cybertruck/v1.html` keep the earlier Folio II and R06 downloads, guides and models together. The pages share the original Folio stylesheet and playback script. Run `npm test -- src/app/cybertruck/route.test.ts` to check the current page and both archives.
+The unlisted archives at `/starglass/folio/index.html` and `/starglass/v1.html` keep the earlier Folio II and R06 downloads, guides and models together. The pages share the original Folio stylesheet and playback script. Run `npm test -- src/app/starglass/route.test.ts` to check the current page and both archives.
 
 ### Design Pieces (`/design`)
 

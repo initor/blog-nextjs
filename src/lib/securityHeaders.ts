@@ -58,6 +58,10 @@ export function securityHeaderRules(isDev: boolean): HeaderRule[] {
       ],
     },
     {
+      source: '/starglass/:path*',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+    },
+    {
       source: '/cybertruck/:path*',
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
     },

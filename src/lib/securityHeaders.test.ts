@@ -32,11 +32,11 @@ describe('contentSecurityPolicy', () => {
 });
 
 describe('securityHeaderRules', () => {
-  const [site, piece, portfolio] = securityHeaderRules(false);
+  const rules = securityHeaderRules(false);
+  const [site, piece] = rules;
 
-  it('keeps the portfolio and its assets out of search results', () => {
-    expect(portfolio.source).toBe('/cybertruck/:path*');
-    expect(header(portfolio, 'X-Robots-Tag')).toBe('noindex, nofollow');
+  it.each(['/starglass/:path*', '/cybertruck/:path*'])('keeps %s out of search results', (source) => {
+    expect(rules).toContainEqual({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
   });
 
   it('keeps the site-wide rule exactly as it was', () => {
