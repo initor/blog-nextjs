@@ -1,0 +1,25 @@
+Plate,Role,Part,CAD ID,Material,Plate X mm,Plate Y mm,Plate Z mm,CAD face up
+01,assembly,Shell,Shell,Bambu PLA Basic Jade White,292.0,300.0,96.5,Negative Z
+02,assembly,Frame,Frame,Bambu PLA Basic Jade White,291.0,304.0,89.75235,Positive Z
+03,assembly,Battery door,Door,Bambu PLA Basic Jade White,256.0,90.0,26.5,Negative Z
+03,assembly,Latch bar,Button,Bambu PLA Basic Jade White,148.2,18.0,20.4,Negative Y
+03,assembly,Plug grip,Grip,Bambu PLA Basic Jade White,39.0,26.0,24.78,Positive X
+03,assembly,Cable stop,Mask,Bambu PLA Basic Jade White,80.6,37.0,38.7,Negative Z
+03,assembly,Button cap,Cap,Bambu PLA Basic Jade White,36.0,14.0,18.4,Negative Y
+03,assembly,Sliding rail,Spine_L,Bambu PLA Basic Jade White,26.6,142.0,7.8,Positive Z
+03,assembly,Sliding rail,Spine_R,Bambu PLA Basic Jade White,26.6,142.0,7.8,Positive Z
+04,assembly,Flexible pad,Pad_LA,Bambu TPU 95A HF (trial),13.0,13.0,13.55,Positive Z
+04,assembly,Flexible pad,Pad_LB,Bambu TPU 95A HF (trial),13.0,13.0,13.55,Positive Z
+04,assembly,Flexible pad,Pad_RA,Bambu TPU 95A HF (trial),13.0,13.0,13.55,Positive Z
+04,assembly,Flexible pad,Pad_RB,Bambu TPU 95A HF (trial),13.0,13.0,13.55,Positive Z
+05,trial,Trial receiver,Receiver,Bambu PLA Basic Jade White,15.5,38.0,36.0,Negative Z
+05,trial,Sliding fork,Gate_RB,Bambu PLA Basic Jade White,54.75,13.5,31.0,Positive Y
+05,trial,Ball17 saddle,BallSeat,Bambu PLA Basic Jade White,55.1,35.6,29.5,Negative Z
+06,assembly,Sliding fork,Gate_LA,Bambu PLA Basic Jade White,54.75,13.5,31.0,Positive Y
+06,assembly,Sliding fork,Gate_RA,Bambu PLA Basic Jade White,54.75,13.5,31.0,Positive Y
+06,assembly,Sliding fork,Gate_LB,Bambu PLA Basic Jade White,54.75,13.5,31.0,Positive Y
+06,assembly,Sliding fork,Gate_RB,Bambu PLA Basic Jade White,54.75,13.5,31.0,Positive Y
+07,assembly,Ball17 saddle,Saddle_LA,Bambu PLA Basic Jade White,55.1,35.6,29.5,Negative Z
+07,assembly,Ball17 saddle,Saddle_LB,Bambu PLA Basic Jade White,55.1,35.6,29.5,Negative Z
+07,assembly,Ball17 saddle,Saddle_RA,Bambu PLA Basic Jade White,55.1,35.6,29.5,Negative Z
+07,assembly,Ball17 saddle,Saddle_RB,Bambu PLA Basic Jade White,55.1,35.6,29.5,Negative Z

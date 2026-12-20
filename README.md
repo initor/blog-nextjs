@@ -101,6 +101,8 @@ StarGlass Park (Ball17) keeps its removable battery and 5 m cable inside the mou
 
 The joints lead to `/starglass/model/index.html`. The 16-step guide and the [fit checks](/public/starglass/bench.html) use the same four Ball17 corners. The STEP contains 17 rigid parts and four flexible pads. The viewer adds unmeasured cup references. Keep the CAD limits visible. The plug catches in the model and the cup fit still needs a physical check. Only the archived versions link to their original 3MF files.
 
+The seven plate layouts at `/starglass#plates` link to pages 3–6 and 9–11 of the [bench drawings](/public/starglass/ease/StarGlass-Park.pdf). The [parts list](/public/starglass/ease/StarGlass-Park.csv) separates the three trial pieces on plate 05 from the 21 assembly parts. Keep the sheet links, illustrated layouts and CSV in sync when revising the CAD. Material and time estimates include supports. Keep printer projects and toolpaths private until physical checks are complete.
+
 Previous versions remain unlisted at `/starglass/screwless/index.html` (42 parts), `/starglass/folio/index.html` and `/starglass/v1.html`. Keep their matching guides, models and original download URLs. Run `npm test -- src/app/starglass/route.test.ts` to check the current page and archives.
 
 ### Design Pieces (`/design`)
