@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <title>StarGlass latch study · Starlink Mini roof mount · Wayne Wen</title>
+  <title>StarGlass Park · Fit checks · Starlink Mini roof mount · Wayne Wen</title>
   <link rel="stylesheet" href="/starglass/fonts.css">
   <link rel="stylesheet" href="/starglass/folio/studio.css">
   <link rel="stylesheet" href="/starglass/guide.css">
@@ -15,56 +15,67 @@
 <body>
 <header>
   <a href="/"><img src="/wawen_logo.png" width="32" height="32" alt="Wayne Wen home"></a>
-  <a href="/starglass#files">← Bench files</a>
+  <a href="/starglass#files">← StarGlass files</a>
 </header>
 <main>
   <div class="intro">
     <div>
-      <span class="folio">StarGlass / Starlink Mini</span>
-      <h1>One button, two pins</h1>
+      <span class="folio">StarGlass Park / Ball17</span>
+      <h1>Fit checks</h1>
     </div>
     <div>
-      <p>The pins sit 122&nbsp;mm apart on a single sliding bar. If the bar tilts, one pin can catch while the other slides home. Can I feel the difference at the button?</p>
-      <p><strong>Hold printing.</strong> The <a href="/starglass/screwless/Latch-fit.3mf" download>six-piece 3MF</a> contains geometry only. Bambu Studio still reports three tool command errors. I haven’t printed the latch.</p>
+      <p>I shifted the door sideways, tried closing it slightly open and traced the plug as it left the socket. These are measurements from the model. I haven’t built a prototype.</p>
+      <p><strong>CAD only.</strong> The plug catches in the model. The cups still need a fit check. Use only unpowered substitutes supported on a bench over a catch tray. No overhead or vehicle use.</p>
     </div>
   </div>
-  <section aria-labelledby="fit">
+  <nav aria-label="Fit checks">
+    <a href="#pivot">Door</a>
+    <a href="#latch">Latch</a>
+    <a href="#plug">Plug</a>
+    <a href="#cup">Ball17</a>
+  </nav>
+  <section id="pivot">
     <div>
-      <span class="folio">01 / Inside the shell</span>
-      <h2 id="fit">A longer guide</h2>
-      <p>I added two guides near the ends of the bar. In the model they stop the bar before it reaches the 0.30° tilt that caught a pin in the earlier design.</p>
-      <p>Two keepers clip over the bar. The button snaps on from outside. <a href="/starglass/model/index.html#latch">Inspect the latch in 3D</a>.</p>
+      <span class="folio">01 / Door</span>
+      <h2>Room to turn</h2>
+      <p>The first door opened cleanly when centered. With 0.35 mm of sideways movement, its corner touched the shell at 51.5°. At 0.45 mm it caught at 48°.</p>
+      <p>I changed the corner radius from 9.8 to 8 mm. The revised door cleared the full 54° swing at both offsets in either direction. The tapered seat guides the axle into place as the door levels.</p>
+      <p><a href="/starglass/model/index.html#hinge">Inspect the pivot in 3D</a> ↗</p>
     </div>
-    <figure>
-      <img src="/starglass/screwless/art/latch.svg" width="1280" height="960" alt="A sliding bar with two integral pins, two keepers and a cap.">
-    </figure>
+    <figure><img src="/starglass/ease/art/seam.svg" width="1120" height="870" alt="Sections through the original and revised corners and three stages of the axle settling into its seat."></figure>
   </section>
-  <section aria-labelledby="travel">
+  <section id="latch">
     <div>
-      <span class="folio">02 / Full-size sample</span>
-      <h2 id="travel">Check both tips</h2>
-      <p>I cut two 176&nbsp;mm strips from the CAD model. They preserve the guides, both stops and the holes in the door. The short door strip has no hinge.</p>
+      <span class="folio">02 / Latch</span>
+      <h2>A misleading stop</h2>
+      <p>At 6° open, the latch pin could slide past the hole and the button could still reach the end. I extended the left eye. Now it stops the button 8.4 mm short in that same test.</p>
+      <p>At 10.7° the pin can miss again. Both sides of the door need to sit flush, with a pin inside each eye. Button position alone can’t confirm that.</p>
+      <p><a href="/starglass/model/index.html#latch">Inspect the latch in 3D</a> ↗</p>
     </div>
-    <div>
-      <h3>Set the gap</h3>
-      <p>For a future fit check, support both strips on a level, padded bench. Keep the battery, power and vehicle out of the test. Fit the <a href="/starglass/screwless/assembly.html#latch">bar and keepers</a> in the shell strip.</p>
-      <p>With the button fully right, align the cut ends. Leave a 0.8&nbsp;mm gap between the two long edges. Measure at both ends.</p>
-      <h3>Move the button</h3>
-      <p>Slide left 10&nbsp;mm. Each tip should extend 1.5&nbsp;mm beyond its hole. Slide right again. Both tips should clear the door by 2.5&nbsp;mm. Stop at the first bind.</p>
-    </div>
+    <figure><img src="/starglass/ease/art/guard.svg" width="960" height="454" loading="lazy" alt="The pin misses the short eye, stops against the longer eye and enters that eye when the door sits flush."></figure>
   </section>
-  <section aria-labelledby="touch">
+  <section id="plug">
     <div>
-      <span class="folio">03 / Free play</span>
-      <h2 id="touch">Can the button fool me?</h2>
-      <p>The cap has up to 0.4&nbsp;mm of play. A flush button alone can’t tell me whether both pins have seated.</p>
+      <span class="folio">03 / Cable</span>
+      <h2>Both ends matter</h2>
+      <p>At the battery, the grip slides 11 mm. Shifting the door and battery 0.45 mm to the left still leaves 0.32 mm of clearance. A slight twist and two additional 0.10 mm errors narrow it to 0.072 mm.</p>
+      <p>At the Mini, a ridge on the modeled plug catches the housing as the plug slides out. I need to measure the original cable and socket before I can confirm the cable will come out intact.</p>
+      <p><a href="/starglass/ease/assembly.html#service">See how the case opens</a> ↗</p>
     </div>
+    <figure><img src="/starglass/ease/art/connector.svg" width="984" height="336" loading="lazy" alt="The Mini’s housing overlaps a ridge on the plug at 10 mm of straight withdrawal."></figure>
+  </section>
+  <section id="cup">
     <div>
-      <p>With the pins clear, move the door strip away. Rest a fingertip on one end of the bar, then the other. Stop as soon as the bar touches a guide. Never bend it to reproduce the tilt.</p>
-      <p>Reset the gap. Try the stroke with a light touch at each end in turn. Check both tips. Stop if a keeper lifts or a pin catches. The latch has no secondary lock. I haven’t tested wear or retention.</p>
+      <span class="folio">04 / Ball17</span>
+      <h2>Room for the arm</h2>
+      <p>The 17 mm ball fits the pocket in the model. The curved arm below it needs room to turn as it goes in. I widened the mouth of the slot and kept the original fork.</p>
+      <p>I turned a 13 mm arm 3° either way and shifted it 0.2 mm along each axis. It cleared all 16 combinations. At 14 mm it caught in eight. I still need to measure the actual arm and check how far the lever swings.</p>
+      <p>The seller’s drawing puts the ball center about 55 mm from the glass. That moves the case about 20 mm farther into the cabin than my first model. The rendering includes that estimate.</p>
+      <p><a href="/starglass/model/index.html#cup">Look inside the socket</a> ↗</p>
     </div>
+    <figure><img src="/starglass/ease/art/ball-section.svg" width="1280" height="960" loading="lazy" alt="Cutaway showing the ball inside a flared socket and the heel of the fork below it."></figure>
   </section>
 </main>
-<footer><a href="/starglass#files">← Bench files</a><a href="/starglass/screwless/assembly.html">Assembly notes ↗</a></footer>
+<footer><a href="/starglass#files">← StarGlass files</a><a href="/starglass/ease/assembly.html">Assembly and service ↗</a></footer>
 </body>
 </html>

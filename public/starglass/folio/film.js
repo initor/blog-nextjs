@@ -6,8 +6,9 @@
   const title = wrap.querySelector('.cue h3')
   const instruction = wrap.querySelector('.instruction')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const plugTravel = wrap.dataset.plugTravel || '18 mm'
   const cues = [
-    [0, '18 mm', 'Park the plug', 'Slide the round pad to the left. The plug stays in the mount.'],
+    [0, plugTravel, 'Park the plug', 'Slide the round pad to the left. The plug stays in the mount.'],
     [1.5, '10 mm', 'Release the door', 'Support the door. Slide the front button right to withdraw both pins.'],
     [2.6, '54°', 'Lower the door', 'Keep one hand under the door as it pivots. The block tilts with it.'],
     [4.35, '20 mm', 'Lift the block', 'Lift away from the door until the block clears the lip.'],
@@ -20,7 +21,7 @@
     [14.85, '20 mm', 'Set it down', 'Set the block inside the raised edges of the door.'],
     [15.9, '54°', 'Raise the door', 'Hold the block in place as the door pivots back into the shell.'],
     [17.45, '10 mm', 'Slide to lock', 'Slide the button left. Keep supporting the door and check both pins.'],
-    [18.55, '18 mm', 'Return the pad', 'Slide the round pad to the right to bring the plug back to the block.'],
+    [18.55, plugTravel, 'Return the pad', 'Slide the round pad to the right to bring the plug back to the block.'],
   ]
 
   let last
@@ -86,6 +87,25 @@
         if (reduced.matches) assembly.classList.remove('ready')
       })
     }, () => { /* The poster still describes the assembled mount. */ })
+  }
+
+  const orbit = document.querySelector('#assembly .orbit')
+  if (orbit) {
+    const movie = orbit.querySelector('video')
+    const caption = orbit.querySelector('figcaption')
+    const views = ['Isometric', 'Underside', 'Front', 'Glass side', 'From the glass', 'Side']
+    // The camera reaches a new stop every four seconds. Label the nearest one.
+    let previous = -1
+    function viewpoint() {
+      const index = Math.round(movie.currentTime / 4) % views.length
+      if (index === previous) return
+      previous = index
+      caption.textContent = '0' + (index + 1) + ' / 06  ' + views[index]
+    }
+    movie.addEventListener('timeupdate', viewpoint)
+    movie.addEventListener('seeked', viewpoint)
+    playback(orbit.querySelector('button'), movie, 'six assembly views', 0.2)
+    viewpoint()
   }
 
   const cabin = document.querySelector('#cabin video')

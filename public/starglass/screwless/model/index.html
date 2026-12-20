@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>StarGlass · Screwless assembly · Starlink Mini · Wayne Wen</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="/starglass/fonts.css">
+<link rel="stylesheet" href="/starglass/screwless/model/viewer.css">
+<script type="module" src="/starglass/screwless/model/app.js"></script>
+</head>
+<body>
+<header>
+  <a href="/starglass/screwless/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Overview</a>
+  <h1>StarGlass<small><span>Screwless &nbsp;·&nbsp; </span>Bench only</small></h1>
+  <div id="layers">
+    <button id="done" hidden title="Return to the previous layer (Esc)">Done</button>
+    <label>
+      <select id="parts" aria-label="Choose a layer, joint or printed part">
+        <option value="all">Assembly</option>
+        <option value="print">Printed parts</option>
+        <option value="reference">References</option>
+        <optgroup id="joints" label="Inspect a joint">
+          <option id="cup" value="cup">Cup fork</option>
+          <option id="frame" value="frame">Frame locks</option>
+          <option id="hinge" value="hinge">Door pivot</option>
+          <option id="latch" value="latch">Latch</option>
+          <option id="plug" value="plug">Plug clamp</option>
+        </optgroup>
+        <optgroup id="pieces" label="Isolate a printed part"></optgroup>
+      </select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </label>
+  </div>
+</header>
+<main>
+  <canvas tabindex="0" aria-label="Rotatable assembly. Use arrow keys to orbit, plus and minus to zoom, and Home to reset."></canvas>
+  <div id="notice" role="status">
+    <span>Loading assembly…</span>
+    <a href="/starglass/screwless/assembly.html">Assembly notes</a>
+  </div>
+  <small id="help">Drag to orbit &nbsp;·&nbsp; Shift-drag to pan &nbsp;·&nbsp; Scroll to zoom<span id="tip"></span></small>
+</main>
+<footer>
+  <small id="scale"><span id="ruler"></span><span id="length"></span></small>
+  <div role="group" aria-label="Battery state" class="choices" id="states">
+    <button id="loaded" data-state="loaded">Loaded</button>
+    <button id="park" data-state="park">Unplugged</button>
+    <button id="release" data-state="release">Release</button>
+    <button id="empty" data-state="empty">Empty</button>
+  </div>
+  <div role="group" aria-label="Inspect the loaded joint" class="choices" id="joint" hidden>
+    <small>Loaded detail</small>
+    <button id="assemble" aria-pressed="true">Assembled</button>
+    <button id="explode" aria-pressed="false" title="Separate the parts for inspection. Spacing is illustrative.">Exploded</button>
+  </div>
+  <div role="group" aria-label="Camera" id="cameras">
+    <button data-view="base">Underside</button>
+    <button data-view="glass">Glass side</button>
+    <button data-view="side">Side</button>
+    <button data-view="home" title="Reset camera">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 .6 6M4 4v6h6"/></svg>
+      Reset
+    </button>
+  </div>
+</footer>
+</body>
+</html>
