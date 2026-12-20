@@ -1,5 +1,28 @@
 .show figcaption { max-width: 37ch; }
 .vehicle { text-wrap: balance; }
+.goal {
+  display: block;
+  width: fit-content;
+  margin-top: clamp(20px, 3.6svh, 42px);
+  color: var(--ink);
+}
+.goal .folio {
+  display: block;
+  margin-bottom: .5em;
+  color: var(--muted);
+  font-size: 13px;
+}
+.goal strong {
+  display: block;
+  font: 600 clamp(16px, 1.36vw, 23px)/1.35 var(--font-heading);
+  text-wrap: balance;
+}
+.goal:hover strong, .previous a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+#spring-pads { scroll-margin-top: 4svh; }
+#files .previous { font-size: .93rem; }
 .orbit {
   display: grid;
   grid-template-columns: 35% minmax(0, 1fr);
@@ -79,6 +102,8 @@
   font-size: 15px;
 }
 @media (max-width: 900px) {
+  .goal { margin: 1.9svh auto 1svh; }
+  .goal .folio { margin-bottom: .2em; }
   .show figcaption { justify-self: center; max-width: 40ch; }
   .orbit { grid-template-columns: 1fr; gap: 2rem; }
   .orbit p { margin: 1rem 0 .5rem; max-width: 55ch; }
