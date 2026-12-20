@@ -9,6 +9,7 @@ const root = '/starglass'
 const origin = 'https://www.waynewen.com'
 const folio = root + '/folio'
 const study = root + '/screwless'
+const park = root + '/ease'
 const sharedIcons = new Set(['/wawen_logo.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
 const asset = (path: string) => readFileSync(join(process.cwd(), 'public', path))
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html')
@@ -30,13 +31,64 @@ describe('StarGlass portfolio', () => {
     expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(origin + root)
     expect(doc.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(origin + root)
     expect(doc.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(doc.title)
-    expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(origin + study + '/roof.jpg')
+    expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(origin + park + '/roof.jpg')
   })
 
-  it('shows the screwless design, four fit studies and the complete assembly', async () => {
+  it('shows the self-contained mount with automatic views and matching downloads', async () => {
+    const doc = parse(await (await GET()).text())
+    const intro = doc.querySelector('.hero')!.textContent!
+    expect(intro).toContain('self-contained')
+    expect(intro).toContain('removable battery')
+    expect(intro).toContain('5 m')
+    expect(Array.from(doc.querySelectorAll('main > section'), node => node.id))
+      .toEqual(['cabin', 'motion', 'assembly', 'parts', 'files'])
+    expect(doc.querySelector('select, .dial')).toBeNull()
+    expect(doc.querySelector('#motion .detail')?.getAttribute('data-plug-travel')).toBe('11 mm')
+    expect(Array.from(doc.querySelectorAll('video[muted][loop][playsinline]'), node => node.getAttribute('src')))
+      .toEqual(['cabin', 'motion', 'angles'].map(name => park + '/' + name + '.mp4'))
+    expect(doc.querySelector('nav .external')?.getAttribute('href')).toBe(root + '/model/index.html')
+    expect(Array.from(doc.querySelectorAll('#parts .joints a'), a => a.getAttribute('href')))
+      .toEqual(['cup', 'frame', 'hinge', 'latch', 'plug', 'release'].map(id => root + '/model/index.html#' + id))
+    expect(doc.querySelector('#files')?.textContent).toContain('CAD only')
+    expect(Array.from(doc.querySelectorAll('a[download]'), link => link.getAttribute('href')))
+      .toEqual([park + '/StarGlass-Park.step'])
+    expect(doc.querySelector('#parts')?.textContent).toContain('Ball17')
+    const guide = parse(asset(park + '/assembly.html').toString())
+    const bench = parse(asset(root + '/bench.html').toString())
+    expect(guide.querySelector('#cup')?.textContent).toContain('B08MQ4MG9D')
+    expect(guide.querySelector('#corners')?.textContent).toContain('ball')
+    expect(bench.querySelector('#cup')?.textContent).toContain('17 mm')
+    for (const page of [doc, guide, bench]) {
+      expect(page.body.textContent).not.toMatch(/CONBOLA|cup axle|axle ends|four plates/i)
+      expect(page.querySelector('a[href$=".3mf"]')).toBeNull()
+    }
+    const step = asset(park + '/StarGlass-Park.step').toString()
+    expect(step.match(/MANIFOLD_SOLID_BREP\(/g)).toHaveLength(21)
+    expect(step).not.toMatch(privateText)
+  })
+
+  it('loads the same 21 custom components in the closed and parked assemblies', () => {
+    const model = park + '/model/'
+    const { models, sizes } = JSON.parse(asset(model + 'geometry.json').toString())
+    const pieces = (pose: string) => models[pose].filter((p: { ref: boolean }) => !p.ref)
+      .map((p: { name: string }) => p.name).sort()
+    expect(new Set(pieces('scene')).size).toBe(21)
+    expect(pieces('parked')).toEqual(pieces('scene'))
+    expect(pieces('scene').filter((n: string) => n.startsWith('Saddle_')))
+      .toEqual(['Saddle_LA', 'Saddle_LB', 'Saddle_RA', 'Saddle_RB'])
+    for (const state of ['scene', 'parked']) {
+      expect(models[state].filter((part: { group: string }) => part.group === 'cup'))
+        .toEqual([expect.objectContaining({ name: 'Cups_Metal', ref: true })])
+    }
+    expect(models.detail).toContainEqual(expect.objectContaining({ name: 'Cup_Ball', ref: true }))
+    const length = sizes.reduce((sum: number, [v, t]: number[]) => sum + v * 24 + t * 12, 0)
+    expect(gunzipSync(asset(model + 'geometry.bin.gz')).length).toBe(length)
+  })
+
+  it('archives the previous screwless design, four fit studies and the complete assembly', async () => {
     const response = await GET()
     expect(response.headers.get('content-type')).toContain('text/html')
-    const doc = parse(await response.text())
+    const doc = parse(asset(study + '/index.html').toString())
     expect(Array.from(doc.querySelectorAll('main > section'), (section) => section.id)).toEqual([
       'cabin',
       'motion',
@@ -58,20 +110,20 @@ describe('StarGlass portfolio', () => {
     expect(step.match(/MANIFOLD_SOLID_BREP\(/g)).toHaveLength(42)
     expect(step).not.toMatch(privateText)
     expect(Array.from(doc.querySelectorAll('#parts .joints a'), a => a.getAttribute('href')))
-      .toEqual(['cup', 'frame', 'hinge', 'latch', 'plug', 'release'].map(id => root + '/model/index.html#' + id))
+      .toEqual(['cup', 'frame', 'hinge', 'latch', 'plug', 'release'].map(id => study + '/model/index.html#' + id))
     for (const el of doc.querySelectorAll('img:not(header img), video')) {
       expect(el.getAttribute('src')?.startsWith(study + '/')).toBe(true)
     }
     expect(doc.querySelector('.dial')).toBeNull()
     expect(doc.querySelectorAll('video[muted][loop][playsinline]')).toHaveLength(2)
-    expect(doc.querySelector('nav .external')?.getAttribute('href')).toBe(root + '/model/index.html')
+    expect(doc.querySelector('nav .external')?.getAttribute('href')).toBe(study + '/model/index.html')
     expect(doc.querySelector('#files')?.textContent).toContain('Hold printing')
   })
 
   it('provides a closed mount and four matching SVG layers for the assembly loop', async () => {
     const doc = parse(await (await GET()).text())
     const assembly = doc.querySelector('button.assembly[disabled]')
-    const src = study + '/art/hero.svg'
+    const src = park + '/art/hero.svg'
     expect(assembly?.querySelector('.portrait')?.getAttribute('src')).toBe(src)
     const svg = new DOMParser().parseFromString(asset(src).toString(), 'image/svg+xml')
     expect(svg.querySelector('title')?.textContent).toContain('StarGlass')
@@ -86,6 +138,8 @@ describe('StarGlass portfolio', () => {
     for (const html of [
       await (await GET()).text(),
       asset(root + '/bench.html').toString(),
+      asset(root + '/model/index.html').toString(),
+      asset(park + '/assembly.html').toString(),
       asset(study + '/hands.html').toString(),
       asset(study + '/assembly.html').toString(),
       asset(study + '/plates.html').toString(),
@@ -105,6 +159,10 @@ describe('StarGlass portfolio', () => {
       ...[
         '/bench.html',
         '/model/index.html',
+        '/ease/assembly.html',
+        '/screwless/index.html',
+        '/screwless/model/index.html',
+        '/screwless/bench.html',
         '/screwless/hands.html',
         '/screwless/assembly.html',
         '/screwless/plates.html',

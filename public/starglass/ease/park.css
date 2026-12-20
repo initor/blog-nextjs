@@ -1,0 +1,43 @@
+.show figcaption { max-width: 37ch; }
+.vehicle { text-wrap: balance; }
+.orbit {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+}
+.orbit p {
+  max-width: 35ch;
+  margin-block: 1.4em;
+}
+.orbit a {
+  width: fit-content;
+  min-height: 44px;
+}
+.orbit .frames {
+  width: min(100%, 86svh);
+  margin-inline: auto;
+}
+.orbit video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+.orbit figcaption {
+  text-align: center;
+  margin-top: 1rem;
+  white-space: pre;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .show figcaption { justify-self: center; max-width: 40ch; }
+  .orbit { grid-template-columns: 1fr; gap: 2rem; }
+  .orbit p { margin: 1rem 0 .5rem; max-width: 55ch; }
+  .orbit h2 br { display: none; }
+}
+@media (max-width: 365px) {
+  nav { gap: 10px; }
+}
+@media (prefers-color-scheme: dark) {
+  .orbit video { filter: invert(.84) brightness(1.34); }
+}
