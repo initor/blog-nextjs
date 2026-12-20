@@ -174,7 +174,7 @@ async function init() {
       {parts:/^(Door|Shell)$/, active:/Door/, view:above, shifts:{Door:[0,0,-80]}, open:65}],
     ['Fit the latch', 'With the door slightly open, fit the slots over the hooks and slide the bar left. Seat the cap. Check its two shoulders, then close the door and check both pins.',
       {parts:/^(Door|Shell|Button|Cap)$/, active:/Button|Cap/, view:above, open:55}],
-    ['Seat the pads', 'Press four flexible pads into the frame. Check that each rim opens fully on the far side. Support the mock Mini on all four pads.',
+    ['Seat the spring pads', 'PLA trial. Start one pad at a time from the glass side. Both hooks should open past the frame. Stop if either stays bent or the mock Mini rocks on the four rings.',
       {parts:/^(Frame|Mini|Pad)/, active:/^Pad/, view:above, open:67}],
     ['Park the rails', 'Face the lips inward. Fit each rail over both heads. Press the pad outward and slide 8 mm. Both windows must be clear on each side.',
       {parts:/^(Frame|Mini|Pad|Spine)/, active:/Spine/, view:above, start:parked, fixed:true}],
@@ -207,7 +207,7 @@ async function init() {
   ];
   const labels = {
     Gate:'Fork', Saddle:'Ball saddle', Spine:'Rail', Mask:'Cable stop', Grip:'Plug grip',
-    Cap:'Button cap', Button:'Latch bar', Door:'Battery door',
+    Cap:'Button cap', Button:'Latch bar', Door:'Battery door', Pad:'Spring pad',
   };
   for (const {name, ref} of poses.scene) {
     if (ref) continue;
@@ -215,6 +215,11 @@ async function init() {
     const title = (labels[kind] || kind) + (suffix ? ' ' + suffix : '');
     get('pieces').append(new Option(title, name));
     catalog[name] = {parts:new RegExp('^' + name + '$')};
+    if (kind === 'Pad') {
+      Object.assign(catalog[name], {
+        benchSide:true, view:[0.5,0.9,-1.15], tip:'PLA spring pad trial · Fit and springback untested',
+      });
+    }
   }
 
   function draw() {

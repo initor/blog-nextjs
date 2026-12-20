@@ -10,8 +10,8 @@ const origin = 'https://www.waynewen.com'
 const folio = root + '/folio'
 const study = root + '/screwless'
 const park = root + '/ease'
-const drawings = park + '/StarGlass-Park.pdf'
-const inventory = park + '/StarGlass-Park.csv'
+const drawings = park + '/StarGlass-PLA.pdf'
+const inventory = park + '/StarGlass-PLA.csv'
 const sharedIcons = new Set(['/wawen_logo.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
 const asset = (path: string) => readFileSync(join(process.cwd(), 'public', path))
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html')
@@ -40,6 +40,8 @@ describe('StarGlass portfolio', () => {
     const doc = parse(await (await GET()).text())
     const intro = doc.querySelector('.hero')!.textContent!
     expect(intro).toContain('self-contained')
+    expect(intro).toContain('One material. No screws. No tools.')
+    expect(intro).toContain('Assembly goal')
     expect(intro).toContain('removable battery')
     expect(intro).toContain('5 m')
     expect(Array.from(doc.querySelectorAll('main > section'), node => node.id))
@@ -53,10 +55,15 @@ describe('StarGlass portfolio', () => {
       .toEqual(['cup', 'frame', 'hinge', 'latch', 'plug', 'release'].map(id => root + '/model/index.html#' + id))
     expect(doc.querySelector('#files')?.textContent).toContain('CAD only')
     expect(Array.from(doc.querySelectorAll('a[download]'), link => link.getAttribute('href')))
-      .toEqual([drawings, inventory, park + '/StarGlass-Park.step'])
+      .toEqual([drawings, inventory, park + '/StarGlass-PLA.step'])
     expect(doc.querySelector('#parts')?.textContent).toContain('Ball17')
     const guide = parse(asset(park + '/assembly.html').toString())
     const bench = parse(asset(root + '/bench.html').toString())
+    expect(guide.querySelector('#frame')?.textContent).toContain('both hooks')
+    expect(bench.querySelector('#pads')?.textContent).toContain('one hook')
+    expect(doc.querySelector('#spring-pads')?.textContent).toContain('0.98 g')
+    expect(doc.querySelector('#spring-pads')?.textContent).toContain('14 min')
+    expect(doc.querySelector('#files .previous a')?.getAttribute('href')).toBe(park + '/StarGlass-Park.pdf#page=6')
     expect(guide.querySelector('#cup')?.textContent).toContain('B08MQ4MG9D')
     expect(guide.querySelector('#corners')?.textContent).toContain('ball')
     expect(bench.querySelector('#cup')?.textContent).toContain('17 mm')
@@ -64,7 +71,7 @@ describe('StarGlass portfolio', () => {
       expect(page.body.textContent).not.toMatch(/CONBOLA|cup axle|axle ends|four plates/i)
       expect(page.querySelector('a[href$=".3mf"]')).toBeNull()
     }
-    const step = asset(park + '/StarGlass-Park.step').toString()
+    const step = asset(park + '/StarGlass-PLA.step').toString()
     expect(step.match(/MANIFOLD_SOLID_BREP\(/g)).toHaveLength(21)
     expect(step).not.toMatch(privateText)
   })
@@ -90,7 +97,10 @@ describe('StarGlass portfolio', () => {
       expect(link.querySelector('img')?.getAttribute('src')).toBe(park + '/art/plate-' + number + '.svg')
       const parts = rows.filter(row => row.startsWith(number + ',' + role + ','))
       expect(parts).toHaveLength(counts[index])
-      for (const part of parts) expect(part).toContain(number === '04' ? 'TPU' : 'PLA')
+      for (const part of parts) expect(part.split(',')[4]).toBe('Bambu PLA Basic Jade White')
+      expect(link.querySelector('small')?.textContent).toMatch(/^PLA · /)
+      if (number === '04') expect(parts.map(row => row.split(',')[3]).sort())
+        .toEqual(['Pad_LA', 'Pad_LB', 'Pad_RA', 'Pad_RB'])
     }
   })
 
@@ -222,7 +232,7 @@ describe('StarGlass portfolio', () => {
           if (!ref || (ref === '/' && el.matches('a'))) continue
           const url = new URL(ref, origin + path)
           expect(url.origin).toBe(origin)
-          if (el.matches('a') && !(path === root && [drawings, inventory].includes(url.pathname))) {
+          if (el.matches('a') && !(path === root && [drawings, inventory, park + '/StarGlass-Park.pdf'].includes(url.pathname))) {
             expect(ref).not.toMatch(/\.(pdf|svg|zip|csv|md)\b/i)
           }
           const page = pages.get(url.pathname)
