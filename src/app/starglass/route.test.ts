@@ -10,6 +10,8 @@ const origin = 'https://www.waynewen.com'
 const folio = root + '/folio'
 const study = root + '/screwless'
 const park = root + '/ease'
+const drawings = park + '/StarGlass-Park.pdf'
+const inventory = park + '/StarGlass-Park.csv'
 const sharedIcons = new Set(['/wawen_logo.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
 const asset = (path: string) => readFileSync(join(process.cwd(), 'public', path))
 const parse = (html: string) => new DOMParser().parseFromString(html, 'text/html')
@@ -41,7 +43,7 @@ describe('StarGlass portfolio', () => {
     expect(intro).toContain('removable battery')
     expect(intro).toContain('5 m')
     expect(Array.from(doc.querySelectorAll('main > section'), node => node.id))
-      .toEqual(['cabin', 'motion', 'assembly', 'parts', 'files'])
+      .toEqual(['cabin', 'motion', 'assembly', 'parts', 'plates', 'files'])
     expect(doc.querySelector('select, .dial')).toBeNull()
     expect(doc.querySelector('#motion .detail')?.getAttribute('data-plug-travel')).toBe('11 mm')
     expect(Array.from(doc.querySelectorAll('video[muted][loop][playsinline]'), node => node.getAttribute('src')))
@@ -51,7 +53,7 @@ describe('StarGlass portfolio', () => {
       .toEqual(['cup', 'frame', 'hinge', 'latch', 'plug', 'release'].map(id => root + '/model/index.html#' + id))
     expect(doc.querySelector('#files')?.textContent).toContain('CAD only')
     expect(Array.from(doc.querySelectorAll('a[download]'), link => link.getAttribute('href')))
-      .toEqual([park + '/StarGlass-Park.step'])
+      .toEqual([drawings, inventory, park + '/StarGlass-Park.step'])
     expect(doc.querySelector('#parts')?.textContent).toContain('Ball17')
     const guide = parse(asset(park + '/assembly.html').toString())
     const bench = parse(asset(root + '/bench.html').toString())
@@ -65,6 +67,31 @@ describe('StarGlass portfolio', () => {
     const step = asset(park + '/StarGlass-Park.step').toString()
     expect(step.match(/MANIFOLD_SOLID_BREP\(/g)).toHaveLength(21)
     expect(step).not.toMatch(privateText)
+  })
+
+  it('matches the seven plate illustrations to their drawing sheets and parts list', async () => {
+    const doc = parse(await (await GET()).text())
+    const groups = Array.from(doc.querySelectorAll('#plates .batch'))
+    expect(groups.map(group => group.querySelectorAll('a').length)).toEqual([3, 1, 3])
+    const links = Array.from(doc.querySelectorAll('#plates a'))
+    const rows = asset(inventory).toString().trim().split(/\r?\n/).slice(1)
+    expect(rows).toHaveLength(24)
+    const pdf = asset(drawings).toString('latin1')
+    expect(pdf.startsWith('%PDF-')).toBe(true)
+    expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(23)
+    expect(pdf).not.toMatch(/\/URI\b|\/EmbeddedFile\b|\/JavaScript\b/)
+    expect(rows.join('\n')).not.toMatch(privateText)
+    const sheets = [3, 4, 5, 6, 9, 10, 11]
+    const counts = [1, 1, 7, 4, 3, 4, 4]
+    for (const [index, link] of links.entries()) {
+      const number = String(index + 1).padStart(2, '0')
+      const role = number === '05' ? 'trial' : 'assembly'
+      expect(link.getAttribute('href')).toBe(drawings + '#page=' + sheets[index])
+      expect(link.querySelector('img')?.getAttribute('src')).toBe(park + '/art/plate-' + number + '.svg')
+      const parts = rows.filter(row => row.startsWith(number + ',' + role + ','))
+      expect(parts).toHaveLength(counts[index])
+      for (const part of parts) expect(part).toContain(number === '04' ? 'TPU' : 'PLA')
+    }
   })
 
   it('loads the same 21 custom components in the closed and parked assemblies', () => {
@@ -195,7 +222,9 @@ describe('StarGlass portfolio', () => {
           if (!ref || (ref === '/' && el.matches('a'))) continue
           const url = new URL(ref, origin + path)
           expect(url.origin).toBe(origin)
-          if (el.matches('a')) expect(ref).not.toMatch(/\.(pdf|svg|zip|csv|md)\b/i)
+          if (el.matches('a') && !(path === root && [drawings, inventory].includes(url.pathname))) {
+            expect(ref).not.toMatch(/\.(pdf|svg|zip|csv|md)\b/i)
+          }
           const page = pages.get(url.pathname)
           if (page) {
             if (url.hash) expect(page.getElementById(url.hash.slice(1)), ref).not.toBeNull()
